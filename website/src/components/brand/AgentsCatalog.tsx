@@ -216,9 +216,8 @@ export function AgentsCatalog({
             Agents
           </Heading>
           <Text as="p" size="300" variant="muted" className={styles.heroText}>
-            Specialized agents that enhance GitHub Copilot for specific
-            technologies, workflows, and domains — contributed and curated by
-            the community.
+            Custom agents for Claude Code and GitHub Copilot, each one built
+            for a real job and tested end to end.
           </Text>
         </div>
       </Box>
@@ -446,13 +445,12 @@ export function AgentsCatalog({
         <Section paddingBlockStart="none" paddingBlockEnd="none">
           <Box className={styles.ctaFrameInner}>
             <CTABanner align="center" backgroundColor="subtle">
-              <CTABanner.Heading>
+              <CTABanner.Heading as="h2">
                 Can&rsquo;t find the agent you need?
               </CTABanner.Heading>
               <CTABanner.Description>
-                This library is community-built. Share an agent you use&mdash;or
-                request one&mdash;to help developers ship faster with GitHub
-                Copilot.
+                This is a personal collection. Suggest an agent, or fork the
+                repo and add your own in the same format.
               </CTABanner.Description>
               <CTABanner.ButtonGroup>
                 <Button as="a" href={CONTRIBUTE_URL}>

@@ -453,14 +453,12 @@ export function InstructionsCatalog({
         <Section paddingBlockStart="none" paddingBlockEnd="none">
           <Box className={styles.ctaFrameInner}>
             <CTABanner align="center" backgroundColor="subtle">
-              <CTABanner.Heading>
+              <CTABanner.Heading as="h2">
                 Can&rsquo;t find the instructions you need?
               </CTABanner.Heading>
               <CTABanner.Description>
-                This library is community-built. Share an instruction file you
-                use&mdash;or request one&mdash;
-                <br />
-                to help developers ship faster with GitHub Copilot.
+                This is a personal collection. Suggest an instruction file, or
+                fork the repo and add your own in the same format.
               </CTABanner.Description>
               <CTABanner.ButtonGroup>
                 <Button as="a" href={CONTRIBUTE_URL}>

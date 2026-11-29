@@ -1,49 +1,21 @@
 import { clsx } from "clsx";
 import React from "react";
 
-import {
-  Box,
-  Button,
-  Card,
-  CTABanner,
-  Grid,
-  Hero,
-  Image,
-  Section,
-  Stack,
-  Token,
-} from "@primer/react-brand";
+import { CheckIcon, CopyIcon } from "@primer/octicons-react";
 
 import styles from "./styles/styles.module.css";
-import { AgentsIcon } from "./AgentsIcon";
-import { ContributorsHoverCard } from "./ContributorsHoverCard";
-import { ExtensionsIcon } from "./ExtensionsIcon";
-import { InstructionsIcon } from "./InstructionsIcon";
-import { LearningIcon } from "./LearningIcon";
-import { LearningHubIcon } from "./LearningHubIcon";
+import home from "./styles/aas.module.css";
 import { PageShell } from "./PageShell";
-import { PluginsIcon } from "./PluginsIcon";
-import { SkillsIcon } from "./SkillsIcon";
 import { pageHref } from "./pageHref";
 import type { SearchItem } from "./searchIndex";
 import { contributorsTotal as siteContributorsTotal } from "../../lib/site-data";
 
 const REPO_URL = "https://github.com/nam925/awesome-agent-skills";
-type ResourceIcon = React.ComponentType<{
-  size?: number;
-}>;
+const FLAGSHIP = "launch-site-builder";
+const INSTALL = `gh skills install nam925/awesome-agent-skills ${FLAGSHIP}`;
+const EXAMPLE_URL = "https://nam925.github.io/tokenometer/v3/";
 
-type Resource = {
-  icon: ResourceIcon;
-  name: string;
-  count?: string;
-  description: string;
-  page?: string;
-  anchor?: string;
-  id: string;
-};
-
-/** Live counts injected at build time, replacing the prototype's hardcoded figures. */
+/** Live counts injected at build time. */
 export type HomePageCounts = {
   agents: number;
   instructions: number;
@@ -59,220 +31,364 @@ export type HomePageProps = {
   contributorsTotal?: number;
 };
 
-const buildResources = (counts: HomePageCounts): Resource[] => [
+/**
+ * The scroll story. Each beat is one phase of the flagship skill; the terminal
+ * ticks the matching row as the beat reaches the middle of the screen, and the
+ * last beat is the call to action. Results are from the Tokenometer v3 run.
+ */
+const STEPS = [
   {
-    icon: AgentsIcon,
-    name: "Agents",
-    count: String(counts.agents),
-    description:
-      "Custom agents that give Copilot specialized skills for your projects.",
-    page: "agents",
-    id: "agents",
+    cmd: "listen",
+    result: "brief from your own words",
+    title: "It listens before it asks.",
+    body: "One open question first: what the product is, who it's for, what the page must make them do. Everything you say goes into the brief.",
   },
   {
-    icon: InstructionsIcon,
-    name: "Instructions",
-    count: String(counts.instructions),
-    description:
-      "Coding standards and best practices that steer Copilot's output.",
-    page: "instructions",
-    id: "instructions",
+    cmd: "interview",
+    result: "gaps only, no guesses",
+    title: "Questions only for the gaps.",
+    body: "At most four at a time, recommended option first, usually two to four rounds. Anything still unknown is marked [confirm], never invented.",
   },
   {
-    icon: SkillsIcon,
-    name: "Skills",
-    count: String(counts.skills),
-    description:
-      "Self-contained folders that bundle instructions and resources together.",
-    page: "skills",
-    id: "skills",
+    cmd: "scaffold",
+    result: "offline, from local cache",
+    title: "A tested starter, installed offline.",
+    body: "Three.js, GSAP, Lenis and Vite from a local npm cache you build once. The 26 skills it leans on ship inside the folder, so nothing upstream can change under you.",
   },
   {
-    icon: PluginsIcon,
-    name: "Plugins",
-    count: String(counts.plugins),
-    description:
-      "Curated plugins, grouped by theme, that extend what Copilot can do.",
-    page: "plugins",
-    id: "plugins",
+    cmd: "spec",
+    result: "chapter ledger + budgets",
+    title: "Spec before code.",
+    body: "One row per chapter: copy, camera, hero state, signal. Performance and accessibility budgets are set here, before anything is built.",
   },
   {
-    icon: ExtensionsIcon,
-    name: "Extensions",
-    count: String(counts.extensions),
-    description:
-      "Interactive panels for the Copilot app, supplied by canvas extensions.",
-    page: "extensions",
-    id: "extensions",
+    cmd: "build",
+    result: "one persistent 3D world",
+    title: "One world, not a slideshow.",
+    body: "The camera travels through a single scene. Chapters are data, and posters cover browsers without WebGL.",
   },
   {
-    icon: LearningHubIcon,
-    name: "Learning Hub",
-    count: String(counts.learningHub),
-    description:
-      "Articles and guides for getting the most from every agent and skill.",
-    page: "learning-hub-copilot-app",
-    id: "learning-hub-copilot-app",
+    cmd: "review",
+    result: "shot at 1440 and 390 wide",
+    title: "It looks at every shot.",
+    body: "Each chapter is screenshotted at desktop and phone size, and framing, contrast and dead space are fixed before any polish.",
   },
-];
+  {
+    cmd: "polish",
+    result: "Impeccable: 0 findings",
+    title: "Judged like an awards jury.",
+    body: "An Impeccable critique on design, usability, creativity and copy, then its detector against the live page until nothing is left.",
+  },
+  {
+    cmd: "gates",
+    result: "10/10 smoke · 59.9 KB JS",
+    title: "Gates, with numbers.",
+    body: "Types, unit tests, bundle budgets (initial JS under 60 KB gzipped), an AI-slop copy scan and Playwright, run on one worker so the perf tests mean something.",
+  },
+  {
+    cmd: "deploy",
+    result: "waits for your go-ahead",
+    title: "Nothing ships without you.",
+    body: "It asks before any push, then builds for local preview, GitHub Pages or Vercel and reports what passed, what failed and what it couldn't test.",
+  },
+] as const;
+
+const CATEGORY_ORDER = [
+  "Skills",
+  "Agents",
+  "Instructions",
+  "Plugins",
+  "Extensions",
+] as const;
+
+function CopyCommand({ command, label }: { command: string; label: string }) {
+  const [copied, setCopied] = React.useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(command);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* clipboard unavailable: the command is still selectable */
+    }
+  };
+  return (
+    <div className={home.cmd}>
+      <code>
+        <span aria-hidden="true" className={home.cmdPrompt}>
+          ${" "}
+        </span>
+        {command}
+      </code>
+      <button
+        type="button"
+        className={home.cmdCopy}
+        onClick={copy}
+        aria-label={copied ? "Copied" : label}
+      >
+        {copied ? <CheckIcon size={16} /> : <CopyIcon size={16} />}
+      </button>
+      <span className="aas-visually-hidden" aria-live="polite">
+        {copied ? "Copied to clipboard" : ""}
+      </span>
+    </div>
+  );
+}
+
+function termLabel(active: number) {
+  if (active < 0 || active >= STEPS.length) {
+    return `${FLAGSHIP} run: eight phases done, deploy waiting for your go-ahead`;
+  }
+  return `${FLAGSHIP} run: phase ${active + 1} of 9, ${STEPS[active].cmd}`;
+}
+
+/** active: beat in view. -1 (first paint, no JS) and STEPS.length (the CTA)
+ *  both show the finished run with deploy waiting. */
+function Terminal({ active }: { active: number }) {
+  const finished = active < 0 || active >= STEPS.length;
+  const last = STEPS.length - 1;
+  return (
+    <div className={home.term} role="img" aria-label={termLabel(active)}>
+      <div className={home.termBar} aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <span>claude · {FLAGSHIP}</span>
+      </div>
+      <div className={home.termLine} aria-hidden="true">
+        <span className={home.termPrompt}>›</span> /{FLAGSHIP}
+      </div>
+      {STEPS.map((step, i) => {
+        const state = finished
+          ? i < last
+            ? "done"
+            : "now"
+          : i < active
+            ? "done"
+            : i === active
+              ? "now"
+              : "todo";
+        return (
+          <div
+            key={step.cmd}
+            className={clsx(home.termRow, home[`row_${state}`])}
+            aria-hidden="true"
+          >
+            <span className={home.termMark}>
+              {state === "done" ? "✓" : state === "now" ? "●" : "○"}
+            </span>
+            <span className={home.termNum}>{String(i + 1).padStart(2, "0")}</span>
+            <span className={home.termCmd}>{step.cmd}</span>
+            <span className={home.termResult}>
+              {state === "todo" ? "" : step.result}
+            </span>
+          </div>
+        );
+      })}
+      <div className={home.termLine} aria-hidden="true">
+        <span className={home.termPrompt}>›</span>{" "}
+        {active >= STEPS.length ? <span className={home.termReady}>your turn</span> : null}
+        <span className={home.caret} />
+      </div>
+    </div>
+  );
+}
 
 export function HomePage({
   counts,
   searchIndex = [],
   contributorsTotal = siteContributorsTotal,
 }: HomePageProps) {
-  const resources = buildResources(counts);
-  const internalHref = ({ page, anchor }: { page?: string; anchor?: string }) =>
-    page ? pageHref(page) : `#${anchor}`;
+  const [active, setActive] = React.useState(-1);
+  const beatRefs = React.useRef<(HTMLElement | null)[]>([]);
+
+  React.useEffect(() => {
+    const beats = beatRefs.current.filter(Boolean) as HTMLElement[];
+    if (!("IntersectionObserver" in window) || beats.length === 0) return;
+    setActive(0);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActive(Number((entry.target as HTMLElement).dataset.beat));
+          }
+        }
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    beats.forEach((b) => io.observe(b));
+    return () => io.disconnect();
+  }, []);
+
+  const rank = (c: string) =>
+    (CATEGORY_ORDER as readonly string[]).indexOf(c);
+  const items = searchIndex
+    .filter((item) => rank(item.category) >= 0)
+    .sort(
+      (a, b) =>
+        rank(a.category) - rank(b.category) || a.title.localeCompare(b.title),
+    );
+  const shown = items.slice(0, 8);
+
+  const shelves = [
+    { name: "skills", page: "skills", count: counts.skills },
+    { name: "agents", page: "agents", count: counts.agents },
+    { name: "instructions", page: "instructions", count: counts.instructions },
+    { name: "plugins", page: "plugins", count: counts.plugins },
+    { name: "extensions", page: "extensions", count: counts.extensions },
+  ];
+
+  const skillHref = pageHref(`skill/${FLAGSHIP}/`);
 
   return (
     <PageShell
       styles={styles}
       searchIndex={searchIndex}
       contributorsTotal={contributorsTotal}
-      searchAriaLabel="Search the library"
+      searchAriaLabel="Search the collection"
     >
-      <Box className={styles.heroFrame}>
-        <Section paddingBlockStart="none" paddingBlockEnd="none">
-          <Box className={clsx(styles.heroFrameInner, "heading-grid")}>
-            <Stack
-              direction="vertical"
-              alignItems="center"
-              gap="normal"
-              padding="none"
-            >
-              <div className={styles.heroRiseIcon}>
-                <ContributorsHoverCard
-                  size={56}
-                  href={pageHref("contributors")}
-                />
-              </div>
-              <Hero align="center">
-                <Hero.Heading>
-                  Agent skills that ship real work
-                </Hero.Heading>
-                <Hero.Description>
-                  Skills, agents and tools by Namah Anand for Claude Code and
-                  GitHub Copilot, each one tested end to end.
-                </Hero.Description>
-                <Hero.PrimaryAction
-                  href={pageHref("skills")}
-                  className={styles.heroPrimaryAction}
-                  leadingVisual={
-                    <span aria-hidden="true">
-                      <LearningHubIcon size={20} />
-                    </span>
-                  }
-                >
-                  Browse skills
-                </Hero.PrimaryAction>
-                <Hero.SecondaryAction href={REPO_URL}>
-                  View on GitHub
-                </Hero.SecondaryAction>
-              </Hero>
-            </Stack>
-          </Box>
-        </Section>
-      </Box>
+      <div className={home.story}>
+        <div className={home.storyText}>
+          <section className={home.hero} aria-labelledby="hero-title">
+            <h1 id="hero-title" className={home.heroTitle}>
+              Skills that <em>finish</em> the job.
+            </h1>
+            <p className={home.lede}>
+              Agent skills for Claude Code and GitHub Copilot by Namah Anand.
+              Each one ran a real project end to end before it landed here.
+            </p>
+            <CopyCommand command={INSTALL} label="Copy install command" />
+            <div className={home.actions}>
+              <a className={home.btnPrimary} href={pageHref("skills")}>
+                Browse skills
+              </a>
+              <a className={home.btnGhost} href={REPO_URL}>
+                View on GitHub
+              </a>
+            </div>
+            <p className={home.scrollHint} aria-hidden="true">
+              Scroll to watch one run ↓
+            </p>
+          </section>
 
-      <Box
-        id="resources"
-        className={styles.cardGridFrame}
-        marginBlockEnd={{ narrow: 24, wide: 80 }}
-      >
-        <Box className={styles.cardGridContent}>
-          <Grid columnGap="none" rowGap="none" enableGutters={false}>
-            {resources.map((item) => (
-              <Grid.Column
-                key={item.name}
-                span={{ xsmall: 12, medium: 6, xlarge: 4 }}
-                className={clsx(
-                  styles.cardGridColumn,
-                  styles.cardGridColumnArrowHover,
-                )}
+          <ol className={home.beats} aria-label={`What ${FLAGSHIP} does, phase by phase`}>
+            {STEPS.map((step, i) => (
+              <li
+                key={step.cmd}
+                className={clsx(home.beat, active === i && home.beatActive)}
+                data-beat={i}
+                ref={(el) => {
+                  beatRefs.current[i] = el;
+                }}
               >
-                <Box className={styles.cardGridItem} id={item.id}>
-                  <Card
-                    href={internalHref(item)}
-                    fullWidth
-                    ctaVariant="arrow"
-                    ctaText={`Explore ${item.name}`}
-                    disableAnimation
-                    backgroundColor="none"
-                    className={styles.resourceCard}
-                  >
-                    <Card.Heading as="h2" size="5">
-                      <span className={styles.cardHeadingRow}>
-                        <span className={styles.resourceIcon} aria-hidden="true">
-                          <item.icon size={24} />
-                        </span>
-                        <span>{item.name}</span>
-                        {item.count ? (
-                          <Token variant="default">{item.count}</Token>
-                        ) : null}
-                      </span>
-                    </Card.Heading>
-                    <Card.Description>{item.description}</Card.Description>
-                  </Card>
-                </Box>
-              </Grid.Column>
+                <p className={home.beatNum}>
+                  {String(i + 1).padStart(2, "0")} / {step.cmd}
+                </p>
+                <h2 className={home.beatTitle}>{step.title}</h2>
+                <p className={home.beatBody}>{step.body}</p>
+                <p className={home.beatResult}>
+                  <span aria-hidden="true">✓ </span>
+                  {step.result}
+                </p>
+              </li>
             ))}
-          </Grid>
-        </Box>
-      </Box>
+          </ol>
 
-      <Box className={styles.ctaFrame}>
-        <Section paddingBlockStart="none" paddingBlockEnd="none">
-          <Box id="learning-hub" className={styles.ctaFrameInner}>
-            <CTABanner align="center">
-              <CTABanner.Logo>
-                <LearningIcon size={64} />
-              </CTABanner.Logo>
-              <CTABanner.Heading as="h2" size="3">
-                Learn by building
-              </CTABanner.Heading>
-              <CTABanner.Description>
-                Start with the basics, follow a hands-on workshop, or explore
-                practical guides for your next Copilot workflow.
-              </CTABanner.Description>
-              <CTABanner.ButtonGroup>
-                <Button
-                  as="a"
-                  href="https://www.youtube.com/@GitHub/featured"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Watch on YouTube
-                </Button>
-                <Button
-                  as="a"
-                  href="https://docs.github.com/en/copilot"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Read the docs
-                </Button>
-              </CTABanner.ButtonGroup>
-            </CTABanner>
-          </Box>
-        </Section>
-      </Box>
+          <section
+            className={clsx(home.beat, home.cta, active >= STEPS.length && home.beatActive)}
+            data-beat={STEPS.length}
+            ref={(el) => {
+              beatRefs.current[STEPS.length] = el;
+            }}
+            aria-labelledby="cta-title"
+          >
+            <h2 id="cta-title" className={home.ctaTitle}>
+              Run it on <em>your</em> product.
+            </h2>
+            <p className={home.beatBody}>
+              One install, then ask Claude Code for a launch site. The run
+              above built <a href={EXAMPLE_URL}>Tokenometer v3</a>.
+            </p>
+            <CopyCommand command={INSTALL} label="Copy install command" />
+            <div className={home.actions}>
+              <a className={home.btnPrimary} href={skillHref}>
+                Read the skill
+              </a>
+              <a className={home.btnGhost} href={EXAMPLE_URL}>
+                See the example site
+              </a>
+            </div>
+          </section>
+        </div>
 
-      <Box className={styles.dividerFrame}>
-        <Section paddingBlockStart="normal" paddingBlockEnd="none">
-          <Stack justifyContent="center" padding="none">
-            <Image
-              src="/media/brand-divider-copilot-sitting.webp"
-              alt=""
-              width={1230}
-              height={157}
-              loading="lazy"
-              decoding="async"
-              style={{ display: "block", width: "100%", height: "auto" }}
-            />
-          </Stack>
-        </Section>
-      </Box>
+        <div className={home.storyTerm}>
+          <Terminal active={active} />
+        </div>
+      </div>
+
+      <section className={home.shelf} aria-labelledby="shelf-title">
+        <div className={home.shelfHead}>
+          <h2 id="shelf-title" className={home.sectionTitle}>
+            Everything here, <em>tested</em>.
+          </h2>
+          <ul className={home.counts}>
+            {shelves.filter((s) => s.count > 0).map((s) => (
+              <li key={s.page}>
+                <a href={pageHref(s.page)}>
+                  <b>{s.count}</b> {s.count === 1 ? s.name.replace(/s$/, "") : s.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <ol className={home.rows}>
+          {shown.map((item, i) => (
+            <li key={item.href}>
+              <a className={home.row} href={item.href}>
+                <span className={home.rowNum}>{String(i + 1).padStart(2, "0")}</span>
+                <span className={home.rowType}>{item.category.replace(/s$/, "")}</span>
+                <span className={home.rowName}>{item.title}</span>
+                <span className={home.rowDesc}>{item.description}</span>
+                <span className={home.rowArrow} aria-hidden="true">
+                  →
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        {items.length > shown.length ? (
+          <a className={home.more} href={pageHref("skills")}>
+            All {items.length} items →
+          </a>
+        ) : null}
+      </section>
+
+      <section className={home.band} aria-labelledby="band-title">
+        <div className={home.bandInner}>
+          <h2 id="band-title" className={home.bandTitle}>
+            Proven on a real job, or it <em>doesn't</em> ship.
+          </h2>
+          <ul className={home.rules}>
+            <li>
+              <b>01</b>Built for a real project first, then turned into a skill.
+            </li>
+            <li>
+              <b>02</b>The skills and references it leans on are copied inside its folder.
+            </li>
+            <li>
+              <b>03</b>Tested end to end before it is published here.
+            </li>
+          </ul>
+          <div className={home.actions}>
+            <a className={home.btnPrimary} href={pageHref("skills")}>
+              Browse skills
+            </a>
+            <a className={home.btnGhostDark} href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}>
+              Add your own
+            </a>
+          </div>
+        </div>
+      </section>
     </PageShell>
   );
 }

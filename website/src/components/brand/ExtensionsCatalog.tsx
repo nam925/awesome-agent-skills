@@ -267,7 +267,7 @@ export function ExtensionsCatalog({
           </Heading>
           <Text as="p" size="300" variant="muted" className={styles.heroText}>
             Interactive panels for the GitHub Copilot app, supplied by
-            community-built canvas extensions.
+            canvas extensions.
           </Text>
         </div>
       </Box>
@@ -530,7 +530,7 @@ export function ExtensionsCatalog({
         <Section paddingBlockStart="none" paddingBlockEnd="none">
           <Box className={styles.ctaFrameInner}>
             <CTABanner align="center" backgroundColor="subtle">
-              <CTABanner.Heading>
+              <CTABanner.Heading as="h2">
                 Don&rsquo;t see what you&rsquo;re looking for?
               </CTABanner.Heading>
               <CTABanner.Description>

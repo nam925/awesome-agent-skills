@@ -200,8 +200,8 @@ export function SkillsCatalog({
             Skills
           </Heading>
           <Text as="p" size="300" variant="muted" className={styles.heroText}>
-            Self-contained agent skills that bundle instructions and resources —
-            contributed and curated by the community to extend GitHub Copilot.
+            Self-contained agent skills for Claude Code and GitHub Copilot.
+            Each bundles its instructions, scripts and references in one folder.
           </Text>
         </div>
       </Box>
@@ -411,13 +411,12 @@ export function SkillsCatalog({
         <Section paddingBlockStart="none" paddingBlockEnd="none">
           <Box className={styles.ctaFrameInner}>
             <CTABanner align="center" backgroundColor="subtle">
-              <CTABanner.Heading>
+              <CTABanner.Heading as="h2">
                 Can&rsquo;t find the skill you need?
               </CTABanner.Heading>
               <CTABanner.Description>
-                This library is community-built. Share a skill you use&mdash;or
-                request one&mdash;to help developers ship faster with GitHub
-                Copilot.
+                This is a personal collection. Suggest a skill, or fork the repo
+                and add your own in the same format.
               </CTABanner.Description>
               <CTABanner.ButtonGroup>
                 <Button as="a" href={CONTRIBUTE_URL}>

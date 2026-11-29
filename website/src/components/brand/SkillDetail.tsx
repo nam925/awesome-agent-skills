@@ -463,7 +463,7 @@ function FileView({
 
   if (isPrimary) {
     return markdownHtml ? (
-      <div dangerouslySetInnerHTML={{ __html: markdownHtml }} />
+      <div className="aas-prose" dangerouslySetInnerHTML={{ __html: markdownHtml }} />
     ) : (
       <pre tabIndex={0} className={styles.codeBlock}>
         <code>{rawMarkdown}</code>
@@ -501,7 +501,7 @@ function FileView({
 
   if (kind === "markdown") {
     return markdown ? (
-      <div dangerouslySetInnerHTML={{ __html: markdown }} />
+      <div className="aas-prose" dangerouslySetInnerHTML={{ __html: markdown }} />
     ) : (
       <Text as="p" size="200" variant="muted">
         Rendering {active.name}…

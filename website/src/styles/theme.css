@@ -1,0 +1,232 @@
+/*
+ * Awesome Agent Skills design system ("lab notebook").
+ *
+ * Built the way the Claude Design walkthrough recommends: references first
+ * (Refero Styles: Fingerprint's light-prose / dark-code rhythm, Devin's single
+ * accent), then a distinctive type pairing instead of the default AI font.
+ *
+ *   Canvas   warm cream paper; code and terminals always sit on near-black
+ *   Accent   one signal orange, used on one word per headline and the primary
+ *            button only, never as decoration
+ *   Type     Cabinet Grotesk (display), Satoshi (body), JetBrains Mono (labels,
+ *            code, [ EYEBROW ] tags)
+ *   Shape    4px controls, 12px cards and panels, hairline borders, no shadows
+ *
+ * Everything here overrides Primer Brand tokens, so every catalogue and detail
+ * page picks the system up without per-page changes.
+ *
+ * Fonts are self-hosted (CSP font-src 'self'). Cabinet Grotesk and Satoshi are
+ * from Fontshare (ITF Free Font License); JetBrains Mono is OFL-1.1.
+ */
+
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/fonts/cabinet-grotesk-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/fonts/cabinet-grotesk-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/fonts/cabinet-grotesk-800.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi-700.woff2") format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  --aas-display: "Cabinet Grotesk", "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --aas-body: "Satoshi", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --aas-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+/* Fonts and radii, with doubled selectors so they beat Primer's own :root
+   token block whatever order the page's CSS chunks load in. */
+:root:root,
+[data-color-mode][data-color-mode] {
+  --brand-fontStack-sansSerif: var(--aas-body);
+  --brand-fontStack-sansSerifAlt: var(--aas-display);
+  --brand-fontStack-monospace: var(--aas-mono);
+  --brand-body-fontFamily: var(--aas-body);
+  --brand-body-fontFamilyAlt: var(--aas-body);
+  --brand-heading-fontFamily: var(--aas-display);
+  --brand-heading-fontFamilyAlt: var(--aas-display);
+  --brand-borderRadius-small: 4px;
+  --brand-borderRadius-medium: 4px;
+  --brand-borderRadius-large: 12px;
+  --brand-borderRadius-xlarge: 16px;
+}
+
+:root {
+  /* Terminal panels look the same in both modes. */
+  --aas-term-bg: #16140f;
+  --aas-term-line: #2e2a23;
+  --aas-term-ink: #ece6d8;
+  --aas-term-muted: #9a917f;
+  --aas-term-ok: #7fc8a9;
+  --aas-term-accent: #ff7a3d;
+}
+
+:root,
+[data-color-mode="light"][data-color-mode="light"] {
+  --aas-paper: #fafaf8;
+  --aas-ink: #17140f;
+  --aas-muted: #57544d;
+  --aas-line: #e4e2dc;
+  --aas-accent: #e2541a; /* large display text only */
+  --aas-accent-text: #a93c0a; /* 5.9:1 on paper, safe for body text */
+  --aas-button: #c4460f;
+  --aas-button-hover: #a83b0b;
+  --aas-on-button: #ffffff;
+
+  --brand-color-canvas-default: var(--aas-paper);
+  --brand-color-canvas-overlay: #ffffff;
+  --brand-color-canvas-subtle: #f1f0ec;
+  --brand-color-canvas-inset: #f1f0ec;
+  --brand-color-canvas-muted: #f5f4f1;
+  --brand-color-canvas-invert: var(--aas-ink);
+  --brand-color-text-default: var(--aas-ink);
+  --brand-color-text-muted: var(--aas-muted);
+  --brand-color-text-emphasized: var(--aas-accent-text);
+  --brand-color-text-link-rest: var(--aas-accent-text);
+  --brand-color-text-link-pressed: #8a3008;
+  --brand-color-text-onEmphasis: #ffffff;
+  --brand-color-accent-primary: var(--aas-accent-text);
+  --brand-color-accent-secondary: #c78a1c;
+  --brand-color-border-default: #cfccc4;
+  --brand-color-border-muted: var(--aas-line);
+  --brand-color-border-subtle: #dbd8d1;
+  --brand-color-neutral-subtle: #e8e6e0;
+  --brand-color-neutral-muted: #d3d0c8;
+  --brand-color-focus: #c4460f;
+}
+
+[data-color-mode="dark"][data-color-mode="dark"] {
+  --aas-paper: #12110e;
+  --aas-ink: #f1ebdf;
+  --aas-muted: #a89f8f;
+  --aas-line: #2c2924;
+  --aas-accent: #ff7a3d;
+  --aas-accent-text: #ff9563;
+  --aas-button: #ff7a3d;
+  --aas-button-hover: #ff9563;
+  --aas-on-button: #12110e;
+
+  --brand-color-canvas-default: var(--aas-paper);
+  --brand-color-canvas-overlay: #1d1b17;
+  --brand-color-canvas-subtle: #1b1915;
+  --brand-color-canvas-inset: #0d0c0a;
+  --brand-color-canvas-muted: #161411;
+  --brand-color-canvas-invert: var(--aas-ink);
+  --brand-color-text-default: var(--aas-ink);
+  --brand-color-text-muted: var(--aas-muted);
+  --brand-color-text-emphasized: var(--aas-accent-text);
+  --brand-color-text-link-rest: var(--aas-accent-text);
+  --brand-color-text-link-pressed: #ffb08a;
+  --brand-color-text-onEmphasis: #12110e;
+  --brand-color-accent-primary: var(--aas-accent-text);
+  --brand-color-accent-secondary: #e3b25a;
+  --brand-color-border-default: #4a453c;
+  --brand-color-border-muted: var(--aas-line);
+  --brand-color-border-subtle: #38342d;
+  --brand-color-neutral-subtle: #2a2722;
+  --brand-color-neutral-muted: #3a362f;
+  --brand-color-focus: #ff9563;
+}
+
+/* Primary buttons: the only filled colour on the page. */
+:root,
+[data-color-mode][data-color-mode] {
+  --brand-button-primary-bgColor-rest: var(--aas-button);
+  --brand-button-primary-bgColor-hover: var(--aas-button-hover);
+  --brand-button-primary-bgColor-active: var(--aas-button-hover);
+  --brand-button-primary-borderColor-rest: var(--aas-button);
+  --brand-button-primary-borderColor-hover: var(--aas-button-hover);
+  --brand-button-primary-borderColor-active: var(--aas-button-hover);
+  --brand-button-primary-fgColor-rest: var(--aas-on-button);
+}
+
+body {
+  font-family: var(--aas-body);
+  font-feature-settings: "ss01" 0;
+}
+
+::selection {
+  background: var(--aas-accent);
+  color: #fff;
+}
+
+/* Shared pieces used by the home page and available to any page. */
+.aas-eyebrow {
+  font: 500 12px/1.2 var(--aas-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--aas-muted);
+}
+.aas-eyebrow::before {
+  content: "[ ";
+}
+.aas-eyebrow::after {
+  content: " ]";
+}
+
+.aas-wordmark {
+  font: 800 19px/1 var(--aas-display);
+  letter-spacing: -0.015em;
+  color: var(--brand-color-text-default);
+}
+.aas-wordmark > span[aria-hidden] {
+  color: var(--aas-accent);
+}
+
+.aas-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Rendered READMEs: keep paragraphs near 75 characters a line. */
+.aas-prose p,
+.aas-prose li,
+.aas-prose blockquote {
+  max-width: 34em;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}

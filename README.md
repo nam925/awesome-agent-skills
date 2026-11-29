@@ -47,7 +47,13 @@ gh skills install nam925/awesome-agent-skills launch-site-builder
 
 ## Website build
 
-The site is the original repo's Astro website, unchanged apart from branding, base path (`/awesome-agent-skills/`) and the removal of the original's Learning Hub articles and tools list (both kept in `archive/`).
+The site runs on the original repo's Astro website and catalogue scripts, so anything added in the original formats is published the same way. On top of that it has its own design system and home page:
+
+- **Design system** (`website/src/styles/theme.css`): built from references, not defaults. Fingerprint's light-prose / dark-code rhythm and Devin's single accent (both from Refero Styles) are mixed: near-white paper, near-black terminals, one signal orange used on one word per headline and the primary button. Type is Cabinet Grotesk and Satoshi (Fontshare) with JetBrains Mono, all self-hosted. It overrides Primer Brand tokens, so every catalogue and detail page follows it in light and dark mode.
+- **Home page** (`website/src/components/brand/HomePage.tsx`): a scroll story. A terminal stays pinned while the nine phases of `launch-site-builder` tick off one by one with their real results, and the last step is the install call to action. Below it, the collection list fills itself from the repo data.
+- **Checks**: the Impeccable detector reports nothing on the catalogue and detail pages; on the home page it notes only the intentionally tall sticky story column. axe (WCAG 2.1 AA) is clean on 8 routes in both themes at 1440 and 390 px wide.
+
+The base path is `/awesome-agent-skills/`. The original's Learning Hub articles and tools list are kept in `archive/`, and its GitHub analytics beacon is removed.
 
 ```sh
 npm ci
@@ -60,3 +66,5 @@ npm run website:build   # indexes + data + Astro build into website/dist
 This repository is a fork of [github/awesome-copilot](https://github.com/github/awesome-copilot), the community library for GitHub Copilot by GitHub and its many contributors. Its structure, catalogue scripts and website are theirs, used under the MIT licence; the original content is preserved unchanged in [`archive/`](archive/). Thank you to the awesome-copilot maintainers and contributors for building such a good home for agent customisations.
 
 `launch-site-builder` vendors skills by [Meng To](https://github.com/MengTo) (MIT), [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus (Apache-2.0), and Anthropic's `frontend-design` and `webapp-testing` example skills; licences travel with each copy, and [its SOURCES.md](skills/launch-site-builder/SOURCES.md) lists every origin.
+
+Site fonts: Cabinet Grotesk and Satoshi by Indian Type Foundry via [Fontshare](https://www.fontshare.com) (ITF Free Font License), JetBrains Mono (OFL-1.1). Design references: [Refero Styles](https://styles.refero.design) (Fingerprint, Devin) and [Lapa Ninja](https://www.lapa.ninja) (Greptile, VoidZero).

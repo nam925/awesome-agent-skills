@@ -1,4 +1,3 @@
-import { MarkGithubIcon } from "@primer/octicons-react";
 import { Box, Button, ThemeProvider, useTheme } from "@primer/react-brand";
 import { clsx } from "clsx";
 import type { ReactNode } from "react";
@@ -108,8 +107,10 @@ function PageShellBody({
       <header className={clsx(styles.topBar, navStyles.header)}>
         <nav className={styles.topBarInner} aria-label="Primary">
           <a href={pageHref()} className={styles.subNavTitle}>
-            <MarkGithubIcon size={24} />
-            Awesome Agent Skills
+            <span className="aas-wordmark">
+              awesome<span aria-hidden="true">/</span>
+              <span className="aas-visually-hidden"> </span>agent-skills
+            </span>
           </a>
           <TopNav
             styles={styles}

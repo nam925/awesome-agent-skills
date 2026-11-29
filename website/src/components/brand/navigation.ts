@@ -25,13 +25,11 @@ export type AwesomeCopilotPage =
 const destinations = [
   { label: "Agents", page: "agents", icon: AgentsIcon },
   { label: "Instructions", page: "instructions", icon: InstructionsIcon },
-  { label: "Learning Hub", page: "learning-hub-copilot-app", icon: LearningHubIcon },
   { label: "Skills", page: "skills", icon: SkillsIcon },
   { label: "Plugins", page: "plugins", icon: PluginsIcon },
   { label: "Extensions", page: "extensions", icon: ExtensionsIcon },
   { label: "Hooks", page: "hooks", icon: GitBranchIcon, external: true },
   { label: "Workflows", page: "workflows", icon: WorkflowIcon, external: true },
-  { label: "Tools", page: "tools", icon: ToolsIcon, external: true },
 ] as const;
 
 export function getAwesomeCopilotNavLinks(
