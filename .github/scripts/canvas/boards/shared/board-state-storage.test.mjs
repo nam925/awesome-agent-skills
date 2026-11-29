@@ -8,10 +8,10 @@ import vm from "node:vm";
 import { test } from "node:test";
 
 const extensionsDir = fileURLToPath(new URL("../../../../extensions/", import.meta.url));
-const repo = "github/awesome-copilot";
+const repo = "nam925/awesome-agent-skills";
 const item = {
   number: 1, title: "Example", author: "contributor", labels: [],
-  url: "https://github.com/github/awesome-copilot/issues/1",
+  url: "https://github.com/nam925/awesome-agent-skills/issues/1",
   headRefOid: "sha-1", updatedAt: "2026-11-09T00:00:00.000Z",
 };
 

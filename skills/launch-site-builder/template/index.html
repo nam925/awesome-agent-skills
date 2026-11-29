@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tokenometer: a desk cube that glows with your AI credits left</title>
+    <meta
+      name="description"
+      content="Tokenometer is a small cube for your desk that glows with your remaining AI credits: Kiro, AWS Bedrock, GitHub Copilot and any service with a usage API. Join the waitlist."
+    />
+    <meta name="theme-color" content="#1C1612" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/poster/wake.avif" as="image" type="image/avif" fetchpriority="high" />
+    <script>
+      // Runs before first paint: mark JS and calm mode so CSS can choose the right first frame.
+      document.documentElement.classList.replace('no-js', 'js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduce');
+      // Start both self-hosted fonts now (as early as a preload, and the same request
+      // every engine then uses; <link rel=preload> double-downloads in WebKit).
+      [
+        ['Big Shoulders', '%BASE_URL%fonts/big-shoulders.woff2', '100 900'],
+        ['Atkinson Hyperlegible Next', '%BASE_URL%fonts/atkinson-hyperlegible-next.woff2', '200 800'],
+      ].forEach(function (f) {
+        try {
+          var face = new FontFace(f[0], 'url(' + f[1] + ') format("woff2")', { weight: f[2], display: 'swap' });
+          document.fonts.add(face);
+          face.load();
+        } catch (e) {}
+      });
+    </script>
+    <noscript>
+      <style>
+        @font-face { font-family: 'Big Shoulders'; src: url('%BASE_URL%fonts/big-shoulders.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+        @font-face { font-family: 'Atkinson Hyperlegible Next'; src: url('%BASE_URL%fonts/atkinson-hyperlegible-next.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a class="skip-link" href="#waitlist">Skip to waitlist</a>
+
+    <div class="stage" aria-hidden="true">
+      <picture class="stage__poster">
+        <source srcset="/poster/wake.avif" type="image/avif" />
+        <img src="/poster/wake.webp" alt="" width="1280" height="800" fetchpriority="high" decoding="async" />
+      </picture>
+      <canvas class="stage__canvas" tabindex="-1" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="rail" aria-hidden="true"><span class="rail__fill"></span></div>
+
+    <header class="site-header">
+      <span class="wordmark">Tokenometer</span>
+    </header>
+
+    <main id="main">
+      <!-- 2.1 Hero -->
+      <section id="wake" class="chapter chapter--center" data-side="center" aria-labelledby="wake-title" style="--weight: 1">
+        <div class="chapter__copy hero">
+          <h1 id="wake-title" class="hero__title" tabindex="-1" data-wake>
+            <span class="line">Know what’s left</span>
+            <span class="line">before it</span>
+            <span class="line">runs out.</span>
+          </h1>
+          <p class="lead hero__lead" data-wake>
+            Tokenometer is a small cube for your desk that glows with your remaining AI credits.
+          </p>
+          <div class="hero__actions" data-wake-actions>
+            <a class="btn btn--primary" href="#waitlist">Join the waitlist</a>
+            <a class="link" href="#path">See how it works</a>
+          </div>
+          <span class="scroll-cue" aria-hidden="true"><span class="scroll-cue__fill"></span></span>
+        </div>
+      </section>
+
+      <!-- 2.2 Tilt to switch -->
+      <section id="tilt" class="chapter chapter--left" data-side="left" data-account="kiro" aria-labelledby="tilt-title">
+        <div class="tilt__pin">
+          <div class="chapter__copy">
+            <h2 id="tilt-title" tabindex="-1">Tip it to switch accounts.</h2>
+            <div class="tilt__captions">
+              <div class="tilt__beat" data-beat="kiro">
+                <p class="tilt__caption">Tip left for Kiro. See credits left this month.</p>
+                <p class="readout">On screen: <span class="num">84%</span> of Kiro credits left</p>
+              </div>
+              <div class="tilt__beat" data-beat="bedrock">
+                <p class="tilt__caption">Tip forward for Bedrock. See budget left across your models.</p>
+                <p class="readout">On screen: <span class="num">$212</span> left of a $300 budget</p>
+              </div>
+              <div class="tilt__beat" data-beat="copilot">
+                <p class="tilt__caption">Tip right for Copilot. See premium requests left.</p>
+                <p class="readout">On screen: <span class="num">1,140</span> of 1,500 premium requests left</p>
+              </div>
+            </div>
+            <div class="switcher" role="radiogroup" aria-labelledby="switcher-label">
+              <span id="switcher-label" class="visually-hidden">Account shown on the cube</span>
+              <label class="switcher__option"><input type="radio" name="account" value="kiro" checked /><span>Kiro</span></label>
+              <label class="switcher__option"><input type="radio" name="account" value="bedrock" /><span>AWS Bedrock</span></label>
+              <label class="switcher__option"><input type="radio" name="account" value="copilot" /><span>GitHub Copilot</span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.3 Glow and reset reminders -->
+      <section id="glow" class="chapter chapter--right" data-side="right" aria-labelledby="glow-title" style="--weight: 1.5">
+        <div class="chapter__copy chapter__copy--sticky">
+          <h2 id="glow-title" tabindex="-1">The colour tells you before the number does.</h2>
+          <p>Green means plenty. Amber means pace yourself. Red means you will run out before the reset.</p>
+          <div class="legend">
+            <div class="legend__bar"><span class="legend__marker"></span></div>
+            <ul class="legend__stops">
+              <li>Plenty</li>
+              <li>Pace yourself</li>
+              <li>Running out</li>
+            </ul>
+            <p class="legend__now">
+              Now: <strong data-glow-label>Plenty</strong>, with <span class="num" data-glow-count>1,140</span> Copilot requests left
+            </p>
+          </div>
+          <p class="badge" data-reset-pulse="off"><span class="badge__ring" aria-hidden="true"></span>Resets in 3 days</p>
+          <p class="caption">Three days before a reset, it pulses once an hour so you can plan the rest of the month.</p>
+        </div>
+      </section>
+
+      <!-- 2.4 How it works -->
+      <section id="path" class="chapter chapter--left" data-side="left" aria-labelledby="path-title" style="--weight: 2">
+        <div class="chapter__copy chapter__copy--sticky">
+          <h2 id="path-title" tabindex="-1">From your account to your desk in four steps.</h2>
+          <ol class="steps" style="--fill: 0">
+            <li class="step" data-step="action">
+              <h3><span class="step__n">1</span>GitHub Action</h3>
+              <p>A scheduled workflow in your own repository checks your usage every 15 minutes. Your provider keys stay in your GitHub secrets.</p>
+            </li>
+            <li class="step" data-step="relay">
+              <h3><span class="step__n">2</span>Relay</h3>
+              <p>The workflow sends only the numbers, tagged with an opaque device ID, to the Tokenometer relay.</p>
+            </li>
+            <li class="step" data-step="phone">
+              <h3><span class="step__n">3</span>Phone app</h3>
+              <p>The app picks up the latest numbers for your device ID.</p>
+            </li>
+            <li class="step" data-step="bluetooth">
+              <h3><span class="step__n">4</span>Bluetooth</h3>
+              <p>The app passes them to the cube over Bluetooth Low Energy. The cube updates its glow.</p>
+            </li>
+          </ol>
+          <p><a class="link" href="#faq-workflow">Read the workflow file</a></p>
+        </div>
+      </section>
+
+      <!-- v3: Any credit source -->
+      <section id="sources" class="chapter chapter--right" data-side="right" aria-labelledby="sources-title" style="--weight: 1.6">
+        <div class="chapter__copy chapter__copy--sticky">
+          <h2 id="sources-title" tabindex="-1">Kiro, Bedrock and Copilot are only the start.</h2>
+          <p>Each service is a small adapter in your workflow. It reads your usage, works out what’s left and when it resets, and passes on the numbers. If a service reports usage through an API, it can glow on your desk.</p>
+          <ul class="sources" aria-label="Example credit sources">
+            <li data-source="0" data-readout="Claude API, $64 left of $100 this month">Claude API</li>
+            <li data-source="1" data-readout="OpenAI, 41% of monthly budget left">OpenAI</li>
+            <li data-source="2" data-readout="Gemini, 2.1M tokens left today">Gemini</li>
+            <li data-source="3" data-readout="Cursor, 212 of 500 fast requests left">Cursor</li>
+            <li data-source="4" data-readout="OpenRouter, $18 credit left">OpenRouter</li>
+            <li data-source="5" data-readout="Your gateway, 27% of team budget left">Your own gateway</li>
+          </ul>
+          <p class="readout">On screen: <span class="num" data-source-readout>Claude API, $64 left of $100 this month</span></p>
+          <p><a class="link" href="#faq-adapter">How an adapter works</a></p>
+        </div>
+      </section>
+
+      <!-- v3: Teams -->
+      <section id="team" class="chapter chapter--left" data-side="left" aria-labelledby="team-title" style="--weight: 1.2">
+        <div class="chapter__copy">
+          <h2 id="team-title" tabindex="-1">Give every desk one.</h2>
+          <p>One workflow covers the whole team. Each cube shows its owner’s own budget, so nobody finds out on the last day of the month.</p>
+          <dl class="claims">
+            <div>
+              <dt>One job for everyone</dt>
+              <dd>An admin runs a single scheduled workflow for the team. Nobody hands over a key.</dd>
+            </div>
+            <div>
+              <dt>Names stay with you</dt>
+              <dd>You keep the list that maps people to device IDs. The relay sees IDs and numbers, nothing else.</dd>
+            </div>
+            <div>
+              <dt>Scan to pair</dt>
+              <dd>Each cube ships with a QR code. Scan it in the app and it shows that person’s credits.</dd>
+            </div>
+          </dl>
+          <p class="readout">In this office: <span class="num">15</span> desks, <span class="num">4</span> running low before the reset.</p>
+        </div>
+      </section>
+
+      <!-- 2.5 Security and privacy -->
+      <section id="trust" class="chapter chapter--right" data-side="right" aria-labelledby="trust-title" style="--weight: 1">
+        <div class="chapter__copy">
+          <h2 id="trust-title" tabindex="-1">Your keys never leave GitHub.</h2>
+          <dl class="claims">
+            <div>
+              <dt>Opaque IDs</dt>
+              <dd>The relay knows a random device ID and a few numbers. It never sees your name, email or account IDs.</dd>
+            </div>
+            <div>
+              <dt>No keys on the device</dt>
+              <dd>The cube stores numbers to show, nothing else. Losing it exposes nothing.</dd>
+            </div>
+            <div>
+              <dt>You own the pipeline</dt>
+              <dd>The workflow runs in your repository. Delete it and the data stops.</dd>
+            </div>
+          </dl>
+          <p class="trust__id">Device ID on the back plate: <span class="num">tkm_7f3a…c91e</span></p>
+          <p><a class="link" href="#faq-keys">Read the security notes</a></p>
+        </div>
+      </section>
+
+      <!-- 2.6 Specs and battery -->
+      <section id="specs" class="chapter chapter--left" data-side="left" aria-labelledby="specs-title" style="--weight: 1">
+        <div class="chapter__copy chapter__copy--wide">
+          <h2 id="specs-title" tabindex="-1">Small enough for any desk.</h2>
+          <table class="specsheet">
+            <caption class="visually-hidden">Tokenometer specifications</caption>
+            <tbody>
+              <tr><th scope="row">Size</th><td>58 × 58 × 58 mm</td></tr>
+              <tr><th scope="row">Weight</th><td>120 g</td></tr>
+              <tr><th scope="row">Screen</th><td>1.3 in colour display, 240 × 240</td></tr>
+              <tr><th scope="row">Glow</th><td>12 RGB LEDs behind a frosted shell</td></tr>
+              <tr><th scope="row">Battery</th><td>1,200 mAh, about 3 weeks per charge with hourly updates</td></tr>
+              <tr><th scope="row">Charging</th><td>USB-C, full in 90 minutes</td></tr>
+              <tr><th scope="row">Connection</th><td>Bluetooth Low Energy 5.3</td></tr>
+              <tr><th scope="row">Works with</th><td>Kiro, AWS Bedrock, GitHub Copilot at launch, plus any service you write an adapter for</td></tr>
+              <tr><th scope="row">Phone app</th><td>iOS 17+, Android 12+</td></tr>
+            </tbody>
+          </table>
+          <div class="battery">
+            <div class="battery__head">
+              <span id="battery-label">About 3 weeks per charge</span>
+              <span class="num battery__value" aria-hidden="true">0%</span>
+            </div>
+            <div
+              class="battery__track"
+              role="meter"
+              aria-labelledby="battery-label"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <span class="battery__fill"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.7 FAQ -->
+      <section id="faq" class="chapter chapter--right" data-side="right" aria-labelledby="faq-title" style="--weight: 1.2">
+        <div class="chapter__copy chapter__copy--wide">
+          <h2 id="faq-title" tabindex="-1">Questions.</h2>
+          <div class="faq">
+            <details id="faq-services">
+              <summary>Which AI services does it support?</summary>
+              <div class="faq__body"><p>Kiro, AWS Bedrock and GitHub Copilot at launch. The workflow is open, so more services can follow.</p></div>
+            </details>
+            <details id="faq-adapter">
+              <summary>How do I add another AI service?</summary>
+              <div class="faq__body"><p>Write a small adapter: a script that calls the service’s usage or billing API and returns three numbers, used, limit and reset date. Add it as a step in your workflow. The relay, app and cube don’t change.</p></div>
+            </details>
+            <details id="faq-keys">
+              <summary>Do I need to give Tokenometer my API keys?</summary>
+              <div class="faq__body">
+                <p>No. Your keys stay in your own GitHub repository as encrypted secrets. The workflow reads your usage there and sends only the numbers, tagged with a random device ID. The relay, the app and the cube never see a key.</p>
+              </div>
+            </details>
+            <details id="faq-workflow">
+              <summary>What does the GitHub workflow look like?</summary>
+              <div class="faq__body">
+                <p>A short file in <code>.github/workflows/</code>. Something like this:</p>
+<pre><code>name: tokenometer
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: tokenometer/report-usage@v1
+        with:
+          device-id: ${{ secrets.TOKENOMETER_DEVICE_ID }}
+          copilot-token: ${{ secrets.COPILOT_TOKEN }}</code></pre>
+              </div>
+            </details>
+            <details id="faq-offline">
+              <summary>Does it work without my phone nearby?</summary>
+              <div class="faq__body"><p>It keeps showing the last numbers it received. If they are more than 6 hours old, the glow dims so you know they are out of date.</p></div>
+            </details>
+            <details id="faq-battery">
+              <summary>How long does the battery last?</summary>
+              <div class="faq__body"><p>About 3 weeks per charge with hourly updates. It charges over USB-C in about 90 minutes.</p></div>
+            </details>
+            <details id="faq-ship">
+              <summary>When does it ship and how much will it cost?</summary>
+              <div class="faq__body"><p>Pre-orders open in spring 2027. We will email the price to everyone on the waitlist first.</p></div>
+            </details>
+            <details id="faq-team">
+              <summary>Can a team share one?</summary>
+              <div class="faq__body"><p>Yes. One cube can show a shared team budget, as long as the workflow runs in a repository the team owns.</p></div>
+            </details>
+            <details id="faq-privacy">
+              <summary>What do you do with my email?</summary>
+              <div class="faq__body"><p>We use it once, to tell you when pre-orders open. We don’t share it and you can ask us to delete it at any time.</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.8 Waitlist -->
+      <section id="waitlist" class="chapter chapter--center" data-side="center" aria-labelledby="waitlist-title" style="--weight: 1">
+        <div class="chapter__copy waitlist">
+          <h2 id="waitlist-title" tabindex="-1">Get one before yours runs out.</h2>
+          <p class="lead">Join the waitlist and we’ll email you once, when pre-orders open.</p>
+
+          <div class="panel">
+            <form class="form" action="api/waitlist" method="post" novalidate data-waitlist>
+              <div class="field">
+                <label for="email">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  required
+                  maxlength="254"
+                  spellcheck="false"
+                  aria-describedby="email-error"
+                />
+                <p class="field__error" id="email-error" hidden></p>
+              </div>
+
+              <fieldset class="field field--group">
+                <legend>Which tools do you use? <span class="optional">Optional</span></legend>
+                <div class="checks">
+                  <label class="check"><input type="checkbox" name="tools" value="kiro" /><span>Kiro</span></label>
+                  <label class="check"><input type="checkbox" name="tools" value="bedrock" /><span>AWS Bedrock</span></label>
+                  <label class="check"><input type="checkbox" name="tools" value="copilot" /><span>GitHub Copilot</span></label>
+                  <label class="check"><input type="checkbox" name="tools" value="claude" /><span>Claude API</span></label>
+                  <label class="check"><input type="checkbox" name="tools" value="openai" /><span>OpenAI</span></label>
+                  <label class="check"><input type="checkbox" name="tools" value="other" /><span>Something else</span></label>
+                </div>
+              </fieldset>
+
+              <div class="hp" aria-hidden="true">
+                <label for="company">Company</label>
+                <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <p class="form__error" data-form-error role="alert" hidden></p>
+              <button class="btn btn--primary btn--block" type="submit">Join the waitlist</button>
+            </form>
+            <div class="form__status" data-form-status aria-live="polite"></div>
+            <p class="nojs-msg" id="waitlist-thanks" tabindex="-1">You’re on the list. We’ll email you when pre-orders open.</p>
+            <p class="nojs-msg nojs-msg--error" id="waitlist-error" tabindex="-1">We couldn’t add you. Check your email address and try again.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span class="wordmark">Tokenometer</span>
+      <span>© 2026 Tokenometer</span>
+      <a class="link" href="#faq-privacy">Privacy</a>
+      <a class="link" href="mailto:hello@tokenometer.example">Contact</a>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

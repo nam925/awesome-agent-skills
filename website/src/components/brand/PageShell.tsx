@@ -16,7 +16,7 @@ import { pageHref } from "./pageHref";
 import type { SearchItem } from "./searchIndex";
 
 const CONTRIBUTING_URL =
-  "https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md";
+  "https://github.com/nam925/awesome-agent-skills/blob/main/CONTRIBUTING.md";
 
 export type PageShellProps = {
   /** Scoped CSS module for the page, providing the topBar/subNav class names. */
@@ -109,7 +109,7 @@ function PageShellBody({
         <nav className={styles.topBarInner} aria-label="Primary">
           <a href={pageHref()} className={styles.subNavTitle}>
             <MarkGithubIcon size={24} />
-            Awesome GitHub Copilot
+            Awesome Agent Skills
           </a>
           <TopNav
             styles={styles}

@@ -33,7 +33,7 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md#adding-instructions) for guidelines on 
 
 Curated plugins of related agents and skills organized around specific themes, workflows, or use cases. Plugins can be installed directly via GitHub Copilot CLI or VS Code.
 
-> **Awesome Copilot is a default plugin marketplace** — no setup required in either Copilot CLI or VS Code.`,
+> **Awesome Agent Skills is a default plugin marketplace** — no setup required in either Copilot CLI or VS Code.`,
 
   pluginsUsage: `### How to Contribute
 
@@ -102,7 +102,7 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md#adding-skills) for guidelines on how to
 
 **Usage:**
 - Browse the skills table below to find relevant capabilities
-- Install a skill using the GitHub CLI: \`gh skills install github/awesome-copilot <skill-name>\` (requires [GitHub CLI v2.90.0+](https://github.blog/changelog/2026-04-16-manage-agent-skills-with-github-cli/))
+- Install a skill using the GitHub CLI: \`gh skills install nam925/awesome-agent-skills <skill-name>\` (requires [GitHub CLI v2.90.0+](https://github.blog/changelog/2026-04-16-manage-agent-skills-with-github-cli/))
 - Or copy the skill folder manually to your local skills directory
 - Reference skills in your prompts or let the agent discover them automatically`,
 
@@ -182,9 +182,9 @@ const vscodeInsidersInstallImage =
 const SOURCE_CONTENT_BRANCH = "main";
 const PUBLISHED_ARTIFACT_BRANCH = "marketplace";
 const sourceContentBaseUrl =
-  `https://raw.githubusercontent.com/github/awesome-copilot/${SOURCE_CONTENT_BRANCH}`;
+  `https://raw.githubusercontent.com/nam925/awesome-agent-skills/${SOURCE_CONTENT_BRANCH}`;
 const publishedArtifactBaseUrl =
-  `https://raw.githubusercontent.com/github/awesome-copilot/${PUBLISHED_ARTIFACT_BRANCH}`;
+  `https://raw.githubusercontent.com/nam925/awesome-agent-skills/${PUBLISHED_ARTIFACT_BRANCH}`;
 
 const AKA_INSTALL_URLS = {
   instructions: "https://aka.ms/awesome-copilot/install/instructions",

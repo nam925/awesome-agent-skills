@@ -24,7 +24,7 @@ const { sanitizeHtml } = await import("../src/lib/sanitize-html.ts");
 const { readResourceMarkdown, renderResourceMarkdown } = await import("../src/lib/detail-page.ts");
 
 const revision = "a".repeat(40);
-const rawBase = `https://raw.githubusercontent.com/github/awesome-copilot/${revision}`;
+const rawBase = `https://raw.githubusercontent.com/nam925/awesome-agent-skills/${revision}`;
 const source = {
   rawBase,
   filePath: "extensions/pr-artifact-explorer/README.md",
@@ -198,7 +198,7 @@ test("Artifact Explorer README rewrites img and both themed picture sources", ()
   // Fallback locales reuse this render, not their URL as the source.
   for (const route of ["/extension/pr-artifact-explorer/", "/ko-kr/extension/pr-artifact-explorer/"]) {
     assert.equal(
-      new URL(`${assets}/preview.png`, `https://awesome-copilot.github.com${route}`).href,
+      new URL(`${assets}/preview.png`, `https://nam925.github.io/awesome-agent-skills${route}`).href,
       `${assets}/preview.png`,
     );
   }
@@ -207,7 +207,7 @@ test("Artifact Explorer README rewrites img and both themed picture sources", ()
 test("curated plugin parent-relative images and markdown syntax are resolved", () => {
   const { markdownHtml } = readResourceMarkdown("plugins/napkin/README.md");
   assert.ok(markdownHtml.includes(
-    'src="https://raw.githubusercontent.com/github/awesome-copilot/main/skills/napkin/assets/step1-activate.svg"',
+    'src="https://raw.githubusercontent.com/nam925/awesome-agent-skills/main/skills/napkin/assets/step1-activate.svg"',
   ));
   assert.ok(render('![A & B](assets/preview.png "Preview")').includes(
     `src="${rawBase}/extensions/pr-artifact-explorer/assets/preview.png" alt="A &amp; B" title="Preview"`,

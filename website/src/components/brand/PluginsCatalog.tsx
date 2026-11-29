@@ -35,11 +35,11 @@ import styles from "./styles/plugins.module.css";
 import { useCatalogPageFocus } from "./useCatalogPageFocus";
 
 const CONTRIBUTE_URL =
-  "https://github.com/github/awesome-copilot/blob/main/docs/README.plugins.md#how-to-contribute";
+  "https://github.com/nam925/awesome-agent-skills/blob/main/docs/README.plugins.md#how-to-contribute";
 
-const REQUEST_URL = "https://github.com/github/awesome-copilot/issues/new";
+const REQUEST_URL = "https://github.com/nam925/awesome-agent-skills/issues/new";
 
-const GITHUB_TREE = "https://github.com/github/awesome-copilot/tree/main";
+const GITHUB_TREE = "https://github.com/nam925/awesome-agent-skills/tree/main";
 
 type SortMode = "az" | "newest";
 

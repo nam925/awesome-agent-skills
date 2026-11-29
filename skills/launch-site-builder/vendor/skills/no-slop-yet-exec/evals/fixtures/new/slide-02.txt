@@ -1,0 +1,16 @@
+[title] One harness, two clients, an independent agent panel: humans decide, agents advise
+[body] THE RECOMMENDATION   Make the governed path the fastest path for every engineer on Claude Code and Kiro. Then put an independent panel of assurance agents between every AI-authored change and production, reporting to a Change Readiness agent that gives humans a plain-English go / no-go view.
+[body] Build the Harness
+[body] Weeks 0–16  ·  partner-led
+[body] Eight control layers across identity, models, policy, context, tools, execution, pipeline and evidence | Configure what Claude Code and Kiro already offer; build only the thin shared layer | Decide how Kiro traffic is governed outside Bifrost
+[body] Exit: 100% of AI coding traffic on the governed path, evidence flowing to SIEM
+[body] Stand up the Agents
+[body] Weeks 8–40  ·  co-build
+[body] Seven assurance agents: Quality, Security, Supply Chain, Compliance, Architecture, Change Risk, Operability | Change Readiness agent orchestrates and reports | Shadow → advisory → gating, promoted on measured precision
+[body] Exit: panel gating Tier 2–3 changes with precision inside tolerance
+[body] Run it as an AIDLC
+[body] Weeks 4–52  ·  internal-led
+[body] Five stages, six human-in-the-loop decision points, four risk tiers | AI-native squads: Intent Owner, Agent Lead, builder-verifiers, Quality Architect | 4 new central roles (~5–7 FTE) inside the existing engineering practice
+[body] Exit: all six domains on AIDLC; change failure rate flat or better
+[body] DECISIONS NEEDED TO START
+[body] Kiro: compensate or route through a gateway  ·  Partner & SOW  ·  Tier 0 boundary  ·  Second line accepts the Assurance Pack  ·  Separate model family for assurance agents  ·  Fund central roles  ·  Pilot domain

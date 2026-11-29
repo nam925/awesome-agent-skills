@@ -40,7 +40,7 @@ const REQUIRED_CHECKLIST_ITEMS = [
     "The ref I provided is an immutable release tag or full 40-character commit SHA, not a branch.",
   ]),
   new Set(["This submission follows this repository's contribution, security, and responsible AI policies."]),
-  new Set(["This plugin is not already listed in the Awesome Copilot marketplace."]),
+  new Set(["This plugin is not already listed in the Awesome Agent Skills marketplace."]),
 ];
 
 const FIELD_TITLES = Object.freeze({

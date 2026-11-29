@@ -16,7 +16,7 @@ function group(number = 1, name = "Testing", checked = " ", skill = "skills/test
     return `#### Group ${number}: ${name}\n\n- [${checked}] Reviewed - these are intentionally separate\n\n| Resource | Type | Description |\n|----------|------|-------------|\n| \`agents/testing.agent.md\` | Agent | Test agent |\n| \`${skill}\` | Skill | Test skill |\n\n**Why flagged:** Same test scope.\n\n---\n`;
 }
 const body = `### Summary\n\n### Potential Duplicates\n\n${group()}\n${group(2, "Other", "x", "skills/other")}\n<!-- report footer -->`;
-const issue = { number: 12, title: "Duplicate Resource Review", html_url: "https://github.com/github/awesome-copilot/issues/12", state: "open", body };
+const issue = { number: 12, title: "Duplicate Resource Review", html_url: "https://github.com/nam925/awesome-agent-skills/issues/12", state: "open", body };
 
 async function fixture(t) {
     const root = await mkdtemp(path.resolve(".duplicate-review-board-test-"));
@@ -45,7 +45,7 @@ function fakeGitHub() {
             return structuredClone(current);
         },
         create: async (title, text) => {
-            const value = { title, body: text, html_url: "https://github.com/github/awesome-copilot/issues/99" };
+            const value = { title, body: text, html_url: "https://github.com/nam925/awesome-agent-skills/issues/99" };
             created.push(value);
             writes.push(value);
             return value;
@@ -262,7 +262,7 @@ test("removed publication recovery entries survive reload and keep locks when th
     await assert.rejects(loaded.queue(12, id), /removed/);
     await assert.rejects(new Publisher(loaded, gh).reconcile(12, id), /Found 0/);
     assert.deepEqual(loaded.item(12, id).publication, intent);
-    gh.find = async () => [{ html_url: "https://github.com/github/awesome-copilot/issues/99" }];
+    gh.find = async () => [{ html_url: "https://github.com/nam925/awesome-agent-skills/issues/99" }];
     await new Publisher(loaded, gh).reconcile(12, id);
     assert.equal(loaded.item(12, id).publication.status, "published");
     const published = await new BoardStore(file).load();
@@ -451,13 +451,13 @@ test("GitHub adapter uses fixed-repository REST writes and rejects non-report im
     });
     await gh.get(12);
     await gh.patch(12, "exact body");
-    assert.deepEqual(calls[1].args, ["api", "repos/github/awesome-copilot/issues/12", "--method", "PATCH", "--input", "-"]);
+    assert.deepEqual(calls[1].args, ["api", "repos/nam925/awesome-agent-skills/issues/12", "--method", "PATCH", "--input", "-"]);
     assert.equal(JSON.parse(calls[1].input).body, "exact body");
     const invalid = createGitHub(async () => JSON.stringify({ ...issue, labels: [] }));
     await assert.rejects(invalid.get(12), /labelled duplicate-review/);
     await assert.rejects(gh.get("../other"), /Invalid/);
     await gh.content("skills/foo/SKILL.md");
-    assert.deepEqual(calls.at(-1).args, ["api", "repos/github/awesome-copilot/contents/skills/foo/SKILL.md?ref=main", "-H", "Accept: application/vnd.github.raw"]);
+    assert.deepEqual(calls.at(-1).args, ["api", "repos/nam925/awesome-agent-skills/contents/skills/foo/SKILL.md?ref=main", "-H", "Accept: application/vnd.github.raw"]);
 });
 
 test("resource viewer reads only files listed in the opened group", async (t) => {

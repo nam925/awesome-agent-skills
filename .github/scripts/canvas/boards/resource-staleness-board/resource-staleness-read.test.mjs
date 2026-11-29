@@ -29,7 +29,7 @@ const items = Array.from({ length: MAX_CANVAS_PAGE_SIZE + 3 }, (_, index) => ({
         kind: "prepare-refresh", summary: "Do not include this full detail.",
         diffHash: "d".repeat(64), baseSha: "b".repeat(40), at: "2026-10-26T00:00:00.000Z",
     },
-    publication: { url: "https://github.com/github/awesome-copilot/pull/123", at: "2026-10-26T00:00:00.000Z" },
+    publication: { url: "https://github.com/nam925/awesome-agent-skills/pull/123", at: "2026-10-26T00:00:00.000Z" },
     pending: {
         token: "pending-token", kind: "publish", fingerprint: `fingerprint-${index}`,
         at: "2026-10-26T00:00:00.000Z",

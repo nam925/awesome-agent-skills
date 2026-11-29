@@ -49,7 +49,7 @@ try {
         }), "CTA icon follows the button's foreground color");
         assert.equal(
           await hero.getByRole("link", { name: "View on GitHub" }).getAttribute("href"),
-          "https://github.com/github/awesome-copilot",
+          "https://github.com/nam925/awesome-agent-skills",
         );
         const secondary = hero.getByRole("link", { name: "View on GitHub" });
         for (const state of ["rest", "hover", "focus"]) {

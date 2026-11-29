@@ -35,11 +35,11 @@ import type { SearchItem } from "./searchIndex";
 import styles from "./styles/agents.module.css";
 
 const CONTRIBUTE_URL =
-  "https://github.com/github/awesome-copilot/blob/main/docs/README.agents.md#how-to-contribute";
-const REQUEST_URL = "https://github.com/github/awesome-copilot/issues/new";
+  "https://github.com/nam925/awesome-agent-skills/blob/main/docs/README.agents.md#how-to-contribute";
+const REQUEST_URL = "https://github.com/nam925/awesome-agent-skills/issues/new";
 
-const RAW_BASE = "https://raw.githubusercontent.com/github/awesome-copilot/main";
-const GITHUB_BASE = "https://github.com/github/awesome-copilot/blob/main";
+const RAW_BASE = "https://raw.githubusercontent.com/nam925/awesome-agent-skills/main";
+const GITHUB_BASE = "https://github.com/nam925/awesome-agent-skills/blob/main";
 const INSTALL_REDIRECT = "https://aka.ms/awesome-copilot/install/agent";
 
 /** An agent record as emitted into public/data/agents.json. */

@@ -4,7 +4,11 @@
 name: Deploy Website to GitHub Pages
 
 on:
-  # Triggered manually from the Actions tab, or dispatched by the Publish to main workflow.
+  # Every push to main publishes the site; it can also be run from the Actions tab.
+  push:
+    branches: [main]
+    paths-ignore:
+      - "archive/**"
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages

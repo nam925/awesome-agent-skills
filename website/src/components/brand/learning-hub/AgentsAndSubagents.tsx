@@ -9,13 +9,13 @@ import {
 } from "../LearningArticleLayout";
 
 const WHAT_ARE_AGENTS_URL =
-  "https://awesome-copilot.github.com/learning-hub/what-are-agents-skills-instructions/";
+  "https://nam925.github.io/awesome-agent-skills/learning-hub/what-are-agents-skills-instructions/";
 const AUTOMATING_WITH_HOOKS_URL =
-  "https://awesome-copilot.github.com/learning-hub/automating-with-hooks/";
+  "https://nam925.github.io/awesome-agent-skills/learning-hub/automating-with-hooks/";
 const BUILDING_CUSTOM_AGENTS_URL =
-  "https://awesome-copilot.github.com/learning-hub/building-custom-agents/";
+  "https://nam925.github.io/awesome-agent-skills/learning-hub/building-custom-agents/";
 const TERMINOLOGY_GLOSSARY_URL =
-  "https://awesome-copilot.github.com/learning-hub/github-copilot-terminology-glossary/";
+  "https://nam925.github.io/awesome-agent-skills/learning-hub/github-copilot-terminology-glossary/";
 const AGENT_CONFIGURATION_REFERENCE_URL =
   "https://docs.github.com/en/copilot/customizing-copilot/github-copilot-agents/configuration-reference-for-github-copilot-agents";
 
@@ -186,7 +186,7 @@ export default function AgentsAndSubagents() {
       tocSections={articleSections}
       upNext={{
         label: "Understanding Copilot Context",
-        href: "https://awesome-copilot.github.com/learning-hub/understanding-copilot-context/",
+        href: "https://nam925.github.io/awesome-agent-skills/learning-hub/understanding-copilot-context/",
       }}
     >
       <section
@@ -487,27 +487,27 @@ export default function AgentsAndSubagents() {
         </Text>
         <ul className={styles.pointList}>
           <li>
-            <a href="https://github.com/github/awesome-copilot/blob/main/agents/context7.agent.md"><code className={styles.inlineCode}>agents/context7.agent.md</code></a>{" "}
+            <a href="https://github.com/nam925/awesome-agent-skills/blob/main/agents/context7.agent.md"><code className={styles.inlineCode}>agents/context7.agent.md</code></a>{" "}
             is a concrete example of VS Code-style{" "}
             <code className={styles.inlineCode}>handoffs</code>. It defines a
             handoff button that can pass work to another agent after research is
             complete.
           </li>
           <li>
-            <a href="https://github.com/github/awesome-copilot/blob/main/agents/rug-orchestrator.agent.md"><code className={styles.inlineCode}>agents/rug-orchestrator.agent.md</code></a>{" "}
+            <a href="https://github.com/nam925/awesome-agent-skills/blob/main/agents/rug-orchestrator.agent.md"><code className={styles.inlineCode}>agents/rug-orchestrator.agent.md</code></a>{" "}
             is a strong coordinator example. It enables the{" "}
             <code className={styles.inlineCode}>agent</code> tool and restricts
             delegation with{" "}
             <code className={styles.inlineCode}>agents: ['SWE', 'QA']</code>.
           </li>
           <li>
-            <a href="https://github.com/github/awesome-copilot/blob/main/agents/gem-orchestrator.agent.md"><code className={styles.inlineCode}>agents/gem-orchestrator.agent.md</code></a>{" "}
+            <a href="https://github.com/nam925/awesome-agent-skills/blob/main/agents/gem-orchestrator.agent.md"><code className={styles.inlineCode}>agents/gem-orchestrator.agent.md</code></a>{" "}
             shows invocation control with{" "}
             <code className={styles.inlineCode}>user-invocable</code> and{" "}
             <code className={styles.inlineCode}>disable-model-invocation</code>{", which is useful when deciding whether an orchestrator should be directly selectable, delegatable, or both."}
           </li>
           <li>
-            <a href="https://github.com/github/awesome-copilot/blob/main/agents/custom-agent-foundry.agent.md"><code className={styles.inlineCode}>agents/custom-agent-foundry.agent.md</code></a>{" "}
+            <a href="https://github.com/nam925/awesome-agent-skills/blob/main/agents/custom-agent-foundry.agent.md"><code className={styles.inlineCode}>agents/custom-agent-foundry.agent.md</code></a>{" "}
             documents the VS Code{" "}
             <code className={styles.inlineCode}>handoffs</code> shape in its
             guidance section, which is helpful if you want a template before

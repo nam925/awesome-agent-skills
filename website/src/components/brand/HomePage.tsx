@@ -28,7 +28,7 @@ import { pageHref } from "./pageHref";
 import type { SearchItem } from "./searchIndex";
 import { contributorsTotal as siteContributorsTotal } from "../../lib/site-data";
 
-const REPO_URL = "https://github.com/github/awesome-copilot";
+const REPO_URL = "https://github.com/nam925/awesome-agent-skills";
 type ResourceIcon = React.ComponentType<{
   size?: number;
 }>;
@@ -149,14 +149,14 @@ export function HomePage({
               </div>
               <Hero align="center">
                 <Hero.Heading>
-                  The community library for GitHub Copilot
+                  Agent skills that ship real work
                 </Hero.Heading>
                 <Hero.Description>
-                  Learn Copilot through hands-on guides, then explore agents,
-                  skills, and tools built by the community.
+                  Skills, agents and tools by Namah Anand for Claude Code and
+                  GitHub Copilot, each one tested end to end.
                 </Hero.Description>
                 <Hero.PrimaryAction
-                  href={pageHref("learning-hub-copilot-app")}
+                  href={pageHref("skills")}
                   className={styles.heroPrimaryAction}
                   leadingVisual={
                     <span aria-hidden="true">
@@ -164,7 +164,7 @@ export function HomePage({
                     </span>
                   }
                 >
-                  Explore Learning Hub
+                  Browse skills
                 </Hero.PrimaryAction>
                 <Hero.SecondaryAction href={REPO_URL}>
                   View on GitHub

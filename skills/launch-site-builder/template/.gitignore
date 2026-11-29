@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-*
+reports
+test-results
+.claude/skills/
+reports-*.log
+_view.html

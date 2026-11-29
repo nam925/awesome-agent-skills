@@ -29,7 +29,7 @@ export default function CopilotConfigurationBasics() {
       tocSections={articleSections}
       upNext={{
         label: "Defining Custom Instructions",
-        href: "https://awesome-copilot.github.com/learning-hub/defining-custom-instructions/",
+        href: "https://nam925.github.io/awesome-agent-skills/learning-hub/defining-custom-instructions/",
       }}
     >
       <section id="configuration-levels" className={styles.articleSection}>
@@ -716,11 +716,11 @@ echo 'source ~/.copilot-completion.bash' >> ~/.bashrc`} label="Or write the scri
         </Heading>
         <Text as="p" size="300" variant="muted">Now that you understand Copilot configuration, explore how to create powerful customizations:</Text>
         <ul className={styles.checkList}>
-          <li><span className={styles.stepLabel}><a href="https://awesome-copilot.github.com/learning-hub/what-are-agents-skills-instructions/">What are Agents, Skills, and Instructions</a></span> - Understand the customization types you can configure</li>
-          <li><span className={styles.stepLabel}><a href="https://awesome-copilot.github.com/learning-hub/understanding-copilot-context/">Understanding Copilot Context</a></span> - Learn how configuration affects context usage</li>
-          <li><span className={styles.stepLabel}><a href="https://awesome-copilot.github.com/learning-hub/defining-custom-instructions/">Defining Custom Instructions</a></span> - Create persistent context for your projects</li>
-          <li><span className={styles.stepLabel}><a href="https://awesome-copilot.github.com/learning-hub/creating-effective-skills/">Creating Effective Skills</a></span> - Build reusable task folders with bundled assets</li>
-          <li><span className={styles.stepLabel}><a href="https://awesome-copilot.github.com/learning-hub/building-custom-agents/">Building Custom Agents</a></span> - Develop specialized assistants</li>
+          <li><span className={styles.stepLabel}><a href="https://nam925.github.io/awesome-agent-skills/learning-hub/what-are-agents-skills-instructions/">What are Agents, Skills, and Instructions</a></span> - Understand the customization types you can configure</li>
+          <li><span className={styles.stepLabel}><a href="https://nam925.github.io/awesome-agent-skills/learning-hub/understanding-copilot-context/">Understanding Copilot Context</a></span> - Learn how configuration affects context usage</li>
+          <li><span className={styles.stepLabel}><a href="https://nam925.github.io/awesome-agent-skills/learning-hub/defining-custom-instructions/">Defining Custom Instructions</a></span> - Create persistent context for your projects</li>
+          <li><span className={styles.stepLabel}><a href="https://nam925.github.io/awesome-agent-skills/learning-hub/creating-effective-skills/">Creating Effective Skills</a></span> - Build reusable task folders with bundled assets</li>
+          <li><span className={styles.stepLabel}><a href="https://nam925.github.io/awesome-agent-skills/learning-hub/building-custom-agents/">Building Custom Agents</a></span> - Develop specialized assistants</li>
         </ul>
       </section>
     </LearningArticleLayout>

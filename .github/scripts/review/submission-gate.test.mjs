@@ -487,7 +487,7 @@ const basePr = {
   number: 7,
   state: "open",
   head: { sha: "a".repeat(40), ref: "feature", repo: { full_name: "fork/awesome-copilot" } },
-  base: { ref: "main", repo: { full_name: "github/awesome-copilot" } },
+  base: { ref: "main", repo: { full_name: "nam925/awesome-agent-skills" } },
   user: { login: "author" },
   labels: [{ name: "review-due:2026-10-01" }, { name: "merge-risk:high" }],
   requested_reviewers: [{ login: "alice" }],
@@ -950,7 +950,7 @@ const commandComment = (body, login = "author", extra = {}) => ({
   id: 55,
   body,
   user: { login, type: "User" },
-  issue_url: "https://api.github.com/repos/github/awesome-copilot/issues/7",
+  issue_url: "https://api.github.com/repos/nam925/awesome-agent-skills/issues/7",
   ...extra,
 });
 const commandOptions = { owner: "github", repo: "awesome-copilot", prNumber: 7, commentId: 55, config };
@@ -999,7 +999,7 @@ test("runPrCommand ignores outsiders, closed PRs, edits, replays, and mismatched
 
   const elsewhere = fakeGithub({
     pr: basePr,
-    comments: [commandComment("/request-review", "author", { issue_url: "https://api.github.com/repos/github/awesome-copilot/issues/70" })],
+    comments: [commandComment("/request-review", "author", { issue_url: "https://api.github.com/repos/nam925/awesome-agent-skills/issues/70" })],
   });
   await assert.rejects(runPrCommand(elsewhere, commandOptions), /does not belong/);
 });

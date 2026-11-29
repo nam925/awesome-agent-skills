@@ -19,7 +19,7 @@ const group = `#### Group 1: Similar resources
 const issue = {
     number: 42,
     title: "Duplicate Resource Review",
-    html_url: "https://github.com/github/awesome-copilot/issues/42",
+    html_url: "https://github.com/nam925/awesome-agent-skills/issues/42",
     state: "open",
     body: group,
 };

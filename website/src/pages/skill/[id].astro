@@ -6,10 +6,10 @@ import skillsData from "../../../public/data/skills.json";
 import { searchIndex } from "../../lib/site-data";
 import { readResourceMarkdown, formatLastUpdated } from "../../lib/detail-page";
 
-const GITHUB_TREE_BASE = "https://github.com/github/awesome-copilot/tree/main";
-const GITHUB_BLOB_BASE = "https://github.com/github/awesome-copilot/blob/main";
-const RAW_BASE = "https://raw.githubusercontent.com/github/awesome-copilot/main";
-const REPO_IDENTIFIER = "github/awesome-copilot";
+const GITHUB_TREE_BASE = "https://github.com/nam925/awesome-agent-skills/tree/main";
+const GITHUB_BLOB_BASE = "https://github.com/nam925/awesome-agent-skills/blob/main";
+const RAW_BASE = "https://raw.githubusercontent.com/nam925/awesome-agent-skills/main";
+const REPO_IDENTIFIER = "nam925/awesome-agent-skills";
 
 interface SkillFile {
   path: string;
@@ -67,7 +67,7 @@ const siblingOf = (sibling?: SkillItem) =>
   sibling ? { label: sibling.title, href: detailHref(sibling.id) } : undefined;
 ---
 
-<BaseLayout title={`${item.title} | Awesome GitHub Copilot`} description={item.description}>
+<BaseLayout title={`${item.title} | Awesome Agent Skills`} description={item.description}>
   <SkillDetail
     client:load
     item={item}

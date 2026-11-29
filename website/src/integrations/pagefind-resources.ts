@@ -87,7 +87,7 @@ export function prepareSearchHtml(
   const canonicalTag = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/i)?.[0];
   const canonical = attribute(canonicalTag ?? "", "href");
   if (!canonical) throw new Error(`Missing canonical URL: ${url}`);
-  const destination = new URL(canonical, "https://awesome-copilot.github.com").pathname;
+  const destination = new URL(canonical, "https://nam925.github.io/awesome-agent-skills").pathname;
   const meta = {
     canonical: destination,
     locale,

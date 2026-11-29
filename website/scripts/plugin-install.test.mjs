@@ -13,7 +13,7 @@ test("encodes query values once without introducing extra parameters", () => {
   const pluginName = "name&plugin=other +/%?#";
   const url = new URL(buildVSCodePluginInstallUrl(pluginName));
   assert.deepEqual([...url.searchParams], [
-    ["source", "github/awesome-copilot"],
+    ["source", "nam925/awesome-agent-skills"],
     ["plugin", pluginName],
   ]);
   assert.equal(url.hash, "");

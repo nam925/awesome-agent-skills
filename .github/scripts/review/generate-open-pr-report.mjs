@@ -6,7 +6,7 @@ import path from "node:path";
 import { ROOT_FOLDER } from "../lib/constants.mjs";
 import { setupGracefulShutdown } from "../utils/graceful-shutdown.mjs";
 
-const DEFAULT_REPO = "github/awesome-copilot";
+const DEFAULT_REPO = "nam925/awesome-agent-skills";
 const DEFAULT_LIMIT = 500;
 const DEFAULT_CMD_TIMEOUT = 30_000;
 

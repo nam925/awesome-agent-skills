@@ -66,10 +66,10 @@ for (const boardName of ["open-pr-board", "external-plugin-review-board"]) {
         `, ui.context);
         await ui.context.bulkAction("test", "approve");
         assert.deepEqual(ui.calls.map(args => payload(args).comment), [
-            "Thanks for contributing to Awesome Copilot! We appreciate the time and effort you've put into this contribution.",
+            "Thanks for contributing to Awesome Agent Skills! We appreciate the time and effort you've put into this contribution.",
             "",
         ]);
-        assert.match(ui.confirmations[0], /Thanks for contributing to Awesome Copilot!/);
+        assert.match(ui.confirmations[0], /Thanks for contributing to Awesome Agent Skills!/);
         assert.match(ui.confirmations[0], /#2: \(no comment\)/);
         assert.match(ui.confirmations[0], /authorizes workflows explicitly associated with each PR/);
         assert.match(ui.confirmations[0], /Unassociated runs need individual confirmation/);

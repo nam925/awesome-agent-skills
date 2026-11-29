@@ -232,7 +232,7 @@ test("published lifecycle blocks stale follow-up work and prompts verify target 
     await store.result({
         id: item.id,
         token: work.pending.token,
-        url: "https://github.com/github/awesome-copilot/pull/123",
+        url: "https://github.com/nam925/awesome-agent-skills/pull/123",
     });
 
     await assert.rejects(store.queue(item.id, "review"), /published its prepared work/);

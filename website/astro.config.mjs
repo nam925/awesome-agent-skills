@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 import remarkGithubAdmonitionsToDirectives from "remark-github-admonitions-to-directives";
 import pagefindResources from "./src/integrations/pagefind-resources";
-import { workshopRedirects } from "./src/lib/copilot-workshops-redirects.mjs";
+
 
 // The contributor count is read from the repo's all-contributors manifest at
 // build time and inlined as a literal into both the server render and the
@@ -48,12 +48,12 @@ const githubAdmonitionMapping = {
   CAUTION: "caution",
 };
 
-const site = "https://awesome-copilot.github.com/";
+const site = "https://nam925.github.io/";
 
 // https://astro.build/config
 export default defineConfig({
   site,
-  base: "/",
+  base: "/awesome-agent-skills/",
   output: "static",
   markdown: {
     // Astro 7 deprecated top-level `remarkPlugins`/`rehypePlugins`/
@@ -92,11 +92,11 @@ export default defineConfig({
   },
   integrations: [react(), sitemap(), pagefindResources()],
   redirects: {
-    ...workshopRedirects,
+    // Learning Hub workshop redirects belong to the archived content (archive/website).
     "/samples/": "/learning-hub/cookbook/",
-    "/hooks/": "https://github.com/github/awesome-copilot/tree/main/hooks",
-    "/workflows/": "https://github.com/github/awesome-copilot/tree/main/workflows",
-    "/tools/": "https://github.com/github/awesome-copilot/blob/main/website/data/tools.yml",
+    "/hooks/": "https://github.com/nam925/awesome-agent-skills/tree/main/hooks",
+    "/workflows/": "https://github.com/nam925/awesome-agent-skills/tree/main/workflows",
+    "/tools/": "https://github.com/nam925/awesome-agent-skills/blob/main/website/data/tools.yml",
   },
   build: {
     assets: "assets",

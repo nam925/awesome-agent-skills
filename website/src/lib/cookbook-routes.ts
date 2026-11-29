@@ -45,9 +45,9 @@ const data = samplesData as unknown as { cookbooks: Cookbook[] };
 export const cookbooks = data.cookbooks;
 
 export const GITHUB_BLOB_BASE =
-  "https://github.com/github/awesome-copilot/blob/main";
+  "https://github.com/nam925/awesome-agent-skills/blob/main";
 export const GITHUB_RAW_BASE =
-  "https://raw.githubusercontent.com/github/awesome-copilot/main";
+  "https://raw.githubusercontent.com/nam925/awesome-agent-skills/main";
 
 /** Locales that mirror the English site under a URL prefix. */
 export const LOCALES = ["es-es", "ja-jp", "ko-kr", "pt-br", "zh-cn"] as const;

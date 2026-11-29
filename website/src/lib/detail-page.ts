@@ -16,8 +16,8 @@ import type { MarkdownImageSource } from "./markdown-images";
  */
 
 const RAW_BASE =
-  "https://raw.githubusercontent.com/github/awesome-copilot/main";
-const GITHUB_BASE = "https://github.com/github/awesome-copilot/blob/main";
+  "https://raw.githubusercontent.com/nam925/awesome-agent-skills/main";
+const GITHUB_BASE = "https://github.com/nam925/awesome-agent-skills/blob/main";
 
 // Per resource-type VS Code install configuration.
 const INSTALL_CONFIG = {

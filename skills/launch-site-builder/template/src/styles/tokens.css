@@ -1,0 +1,78 @@
+/* Design tokens (SPEC 5.4–5.9). Every colour on the page comes from here. */
+
+/* The two web fonts are registered with the FontFace API from the inline script
+   in index.html (and by a <noscript> @font-face block without JavaScript). */
+
+/* Metric-matched fallbacks keep layout shift near zero while the fonts load. */
+@font-face {
+  font-family: 'Atkinson Fallback';
+  src: local('Arial'), local('Helvetica');
+  size-adjust: 104%;
+  ascent-override: 92%;
+  descent-override: 22%;
+}
+
+@font-face {
+  font-family: 'Big Shoulders Fallback';
+  src: local('Arial Narrow'), local('Arial');
+  size-adjust: 82%;
+  ascent-override: 118%;
+  descent-override: 30%;
+}
+
+:root {
+  /* Base */
+  --night-walnut: #1c1612;
+  --shell: #2a221c;
+  --grain: #3a2e25;
+  --linen: #e6dfd3;
+  --dust: #9c9286;
+
+  /* Glow ramp */
+  --glow-plenty: #5fd6a0;
+  --glow-pace: #e8c547;
+  --glow-low: #f08a3c;
+  --glow-out: #f2555a;
+
+  /* Live glow (set from scroll by src/motion/glow.ts) */
+  --glow: 0;
+  --glow-color: var(--glow-plenty);
+
+  /* Type */
+  --font-display: 'Big Shoulders', 'Big Shoulders Fallback', 'Arial Narrow', sans-serif;
+  --font-body: 'Atkinson Hyperlegible Next', 'Atkinson Fallback', Arial, sans-serif;
+
+  --step-display: clamp(3.5rem, 7.5vw, 6.5rem);
+  --step-h2: clamp(2.25rem, 5vw, 4.5rem);
+  --step-number: clamp(3rem, 7vw, 6rem);
+  --step-h3: 1.5rem;
+  --step-lead: 1.3125rem;
+  --step-body: 1.125rem;
+  --step-small: 0.875rem;
+
+  /* Space (8 px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 144px;
+
+  /* Layout */
+  --max: 1280px;
+  --margin: clamp(20px, 5vw, 64px);
+  --gutter: 24px;
+  --measure: 36rem;
+  --caption: 28rem;
+
+  /* Shape */
+  --radius-control: 6px;
+  --radius-panel: 18px;
+
+  /* Motion */
+  --pulse: 2.4s;
+}

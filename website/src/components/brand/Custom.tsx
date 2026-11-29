@@ -38,9 +38,9 @@ import { TopNav } from "./TopNav";
 import { SkipLink } from "./SkipLink";
 import { TopNavSearch } from "./TopNavSearch";
 
-const REPO_URL = "https://github.com/github/awesome-copilot";
+const REPO_URL = "https://github.com/nam925/awesome-agent-skills";
 const CONTRIBUTING_URL =
-  "https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md";
+  "https://github.com/nam925/awesome-agent-skills/blob/main/CONTRIBUTING.md";
 
 type ResourceIcon = React.ComponentType<{
   size?: number | "small" | "medium" | "large";
@@ -126,7 +126,7 @@ export default function AwesomeCopilot({ pageHref }: PrototypePageProps) {
         <nav className={styles.topBarInner} aria-label="Primary">
           <a href={pageHref()} className={styles.subNavTitle}>
             <MarkGithubIcon size={20} />
-            Awesome GitHub Copilot
+            Awesome Agent Skills
           </a>
           <TopNav
             styles={styles}
@@ -168,7 +168,7 @@ export default function AwesomeCopilot({ pageHref }: PrototypePageProps) {
               </div>
               <Hero align="center">
                 <Hero.Heading>
-                  The community library for GitHub Copilot
+                  Agent skills that ship real work
                 </Hero.Heading>
                 <Hero.Description>
                   Discover reusable agents, skills, instructions, hooks, and

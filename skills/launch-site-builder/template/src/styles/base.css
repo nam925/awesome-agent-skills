@@ -1,0 +1,236 @@
+/* Reset, typography, focus, controls. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Author display rules must never override the hidden attribute. */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--night-walnut);
+  color: var(--linen);
+  scrollbar-color: var(--grain) var(--night-walnut);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--step-body);
+  line-height: 1.6;
+  font-feature-settings: 'kern';
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ol,
+ul,
+figure {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 72;
+  text-wrap: balance;
+  color: var(--linen);
+}
+
+h2 {
+  font-size: var(--step-h2);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+h3 {
+  font-size: var(--step-h3);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1:focus,
+h2:focus {
+  outline: none;
+}
+
+h1:focus-visible,
+h2:focus-visible {
+  outline: 2px solid var(--linen);
+  outline-offset: 6px;
+}
+
+p {
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+.lead {
+  font-size: var(--step-lead);
+  line-height: 1.5;
+}
+
+.caption,
+small {
+  font-size: var(--step-small);
+  line-height: 1.5;
+  color: var(--dust);
+}
+
+/* Small captions over the live scene: Dust lifted a little towards Linen so they
+   keep 4.5:1 even where the glow is brightest behind the scrim. */
+.chapter__copy .caption {
+  color: color-mix(in oklch, var(--dust), var(--linen) 30%);
+}
+
+.num {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 72;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+code,
+pre {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 0.875rem;
+}
+
+pre {
+  overflow-x: auto;
+  padding: var(--space-4);
+  border: 1px solid var(--grain);
+  border-radius: var(--radius-control);
+  background: var(--shell);
+  line-height: 1.5;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* Focus: 2 px Linen outline with 3 px offset, on every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--linen);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-4);
+  left: var(--space-4);
+  z-index: 100;
+  padding: var(--space-3) var(--space-5);
+  background: var(--linen);
+  color: var(--night-walnut);
+  font-weight: 700;
+  border-radius: var(--radius-control);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible,
+.skip-link:focus {
+  transform: none;
+  outline: 2px solid var(--glow-color);
+  outline-offset: 3px;
+}
+
+/* Buttons (SPEC 5.9) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  min-width: 44px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: var(--radius-control);
+  font: 700 var(--step-body) / 1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    filter 120ms ease;
+}
+
+.btn--primary {
+  background: var(--glow-color);
+  color: var(--night-walnut);
+}
+
+.btn--primary:hover {
+  background: color-mix(in oklch, var(--glow-color), white 8%);
+}
+
+.btn--primary:active {
+  background: color-mix(in oklch, var(--glow-color), black 6%);
+  transform: translateY(1px);
+}
+
+.btn[aria-disabled='true'] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--linen);
+  text-decoration: underline;
+  text-decoration-color: var(--grain);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 120ms ease;
+}
+
+.link:hover {
+  text-decoration-color: var(--glow-color);
+}

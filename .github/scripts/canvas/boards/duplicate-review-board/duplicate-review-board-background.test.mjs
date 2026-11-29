@@ -23,7 +23,7 @@ const reportBody = `#### Group 1: Testing
 const issue = {
     number: 12,
     title: "Duplicate Resource Review",
-    html_url: "https://github.com/github/awesome-copilot/issues/12",
+    html_url: "https://github.com/nam925/awesome-agent-skills/issues/12",
     state: "open",
     body: reportBody,
 };

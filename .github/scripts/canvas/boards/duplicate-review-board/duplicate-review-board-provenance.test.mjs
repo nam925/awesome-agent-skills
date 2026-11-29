@@ -25,7 +25,7 @@ const reportBody = `### Summary
 const reportIssue = {
     number: 12,
     title: "Duplicate Resource Review",
-    html_url: "https://github.com/github/awesome-copilot/issues/12",
+    html_url: "https://github.com/nam925/awesome-agent-skills/issues/12",
     state: "open",
     labels: [{ name: "duplicate-review" }],
     body: reportBody,
@@ -56,22 +56,22 @@ function mockGitHub({ issues = [], trustedAuthors = [], permissions = {} } = {})
     const run = async (args, input) => {
         calls.push(args);
         const endpoint = args[1];
-        if (endpoint === "repos/github/awesome-copilot/issues?state=all&per_page=100") {
+        if (endpoint === "repos/nam925/awesome-agent-skills/issues?state=all&per_page=100") {
             return JSON.stringify([issues]);
         }
-        if (endpoint === "repos/github/awesome-copilot/issues/12") return JSON.stringify(reportIssue);
-        if (endpoint.startsWith("repos/github/awesome-copilot/collaborators/")) {
+        if (endpoint === "repos/nam925/awesome-agent-skills/issues/12") return JSON.stringify(reportIssue);
+        if (endpoint.startsWith("repos/nam925/awesome-agent-skills/collaborators/")) {
             const login = decodeURIComponent(endpoint.split("/").at(-2));
             const permission = permissionByAuthor.get(login);
             if (!permission) throw new Error("HTTP 404: Not Found");
             return JSON.stringify({ permission });
         }
-        if (endpoint === "repos/github/awesome-copilot/issues" && args.includes("--method")) {
+        if (endpoint === "repos/nam925/awesome-agent-skills/issues" && args.includes("--method")) {
             const payload = JSON.parse(input);
             writes.push(payload);
             return JSON.stringify({
                 ...payload,
-                html_url: "https://github.com/github/awesome-copilot/issues/99",
+                html_url: "https://github.com/nam925/awesome-agent-skills/issues/99",
             });
         }
         throw new Error(`Unexpected mocked GitHub request: ${args.join(" ")}`);
@@ -142,7 +142,7 @@ test("a historical issue by a verified write-capable author still blocks duplica
         number: 88,
         body: `Existing tracking issue ${marker}`,
         user: { login: "maintainer" },
-        html_url: "https://github.com/github/awesome-copilot/issues/88",
+        html_url: "https://github.com/nam925/awesome-agent-skills/issues/88",
     };
     const { github, writes } = mockGitHub({ issues: [issue], trustedAuthors: ["maintainer"] });
     const publisher = new Publisher(store, github);
@@ -152,5 +152,5 @@ test("a historical issue by a verified write-capable author still blocks duplica
     assert.equal(writes.length, 0);
     await publisher.reconcile(12, id);
     assert.equal(store.item(12, id).publication.status, "published");
-    assert.equal(store.item(12, id).publication.url, "https://github.com/github/awesome-copilot/issues/88");
+    assert.equal(store.item(12, id).publication.url, "https://github.com/nam925/awesome-agent-skills/issues/88");
 });

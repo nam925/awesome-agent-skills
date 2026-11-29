@@ -39,7 +39,7 @@ export const CATEGORY_LABELS: Record<SearchCategory, string> = {
 
 /** Preserve case, escaped path separators and meaningful queries/fragments. */
 export function hrefKey(href: string): string {
-  const url = new URL(href, "https://awesome-copilot.github.com");
+  const url = new URL(href, "https://nam925.github.io/awesome-agent-skills");
   const path = url.pathname
     .replace(/%[0-9a-f]{2}/gi, (escape) => {
       const character = String.fromCharCode(parseInt(escape.slice(1), 16));
@@ -67,7 +67,7 @@ export function mergeSearchItems(items: SearchItem[]): SearchItem[] {
 }
 
 function pathSegments(href: string, base: string): string[] {
-  const pathname = new URL(href, "https://awesome-copilot.github.com").pathname;
+  const pathname = new URL(href, "https://nam925.github.io/awesome-agent-skills").pathname;
   const relative = pathname.startsWith(base)
     ? pathname.slice(base.length)
     : pathname.replace(/^\//, "");
@@ -130,7 +130,7 @@ export const staticPages = (base: string): SearchItem[] => {
     {
       title: "Home",
       description:
-        "The Awesome GitHub Copilot library home — browse agents, instructions, skills, plugins, and extensions.",
+        "The Awesome Agent Skills library home — browse agents, instructions, skills, plugins, and extensions.",
       category: "Pages",
       href: at("/"),
     },

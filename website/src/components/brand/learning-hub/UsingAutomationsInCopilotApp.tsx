@@ -103,7 +103,7 @@ const articleSections: TocSection[] = [
   },
   {
     id: "example-awesome-copilot-daily-pr-summary",
-    label: "Example: Awesome Copilot daily PR summary",
+    label: "Example: Awesome Agent Skills daily PR summary",
   },
   {
     id: "iterate-in-chat-to-improve-results",
@@ -250,11 +250,11 @@ export default function UsingAutomationsInCopilotApp() {
         className={styles.articleSection}
       >
         <Heading as="h2" size="5" className={styles.articleHeading}>
-          Example: Awesome Copilot daily PR summary
+          Example: Awesome Agent Skills daily PR summary
         </Heading>
         <Text as="p" size="300" variant="muted">
           Here is a real in-app automation used on the{" "}
-          <code className={styles.inlineCode}>github/awesome-copilot</code>{" "}
+          <code className={styles.inlineCode}>nam925/awesome-agent-skills</code>{" "}
           repository:
         </Text>
         <table>
@@ -267,7 +267,7 @@ export default function UsingAutomationsInCopilotApp() {
           <tbody>
             <tr>
               <td>Name</td>
-              <td>Awesome Copilot daily PR summary</td>
+              <td>Awesome Agent Skills daily PR summary</td>
             </tr>
             <tr>
               <td>Interval</td>

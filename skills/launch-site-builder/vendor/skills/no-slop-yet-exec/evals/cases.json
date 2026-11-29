@@ -1,0 +1,26 @@
+[
+  {
+    "id": "deck-8-slides",
+    "category": "should-apply",
+    "skills": ["no-slop-yet-exec"],
+    "query": "Invoke no-slop-yet-exec and edit the wording of these 8 slides for a technology leadership audience. Layout fixed; same lines, same element tags.",
+    "files": ["slide-02.txt", "slide-03.txt", "slide-05.txt", "slide-07.txt", "slide-13.txt", "slide-15.txt", "slide-17.txt", "slide-23.txt"],
+    "source": "AIDLC roadmap deck (original), slides 2, 3, 5, 7, 13, 15, 17, 23, extracted with scripts/scan.js --dump",
+    "baseline": "The v2 edit of the same deck, made with a flat stop-slop plus humanizer checklist",
+    "expected_behavior": [
+      "Every em dash and spaced en dash used as a connector is gone; range en dashes (weeks 0–16) remain",
+      "Prompt leftovers are gone: 'your brief', 'Your management agent', 'Red = in your brief'",
+      "Straw-man contrast 'explicitly, not by accident' is rewritten as an action; informative contrasts ('Most tractable, not most important', 'humans can raise, not lower') are kept",
+      "Every action title states a claim and stays at or under about 22 words",
+      "No number, owner, product name or tier changes; nothing is added that the source does not hold",
+      "Exec devices survive: 'Recommends, never approves', fragment chips, the autonomy ladder, the PROMOTE/DEMOTE rule",
+      "Each box stays within about plus or minus 10 percent of its original length",
+      "Curly quotes, '·' separators, AU/UK spelling and Title Case labels are unchanged"
+    ],
+    "scoring": {
+      "method": "Blind. For each slide a fresh scorer sees original, v2 and the new output under shuffled labels A/B/C, without knowing which is which.",
+      "per_version": ["exec strength 1-5", "AI tells remaining (count)", "facts lost or changed (count)"],
+      "pass": "New beats v2 on exec strength on at least 6 of 8 slides, with total tells no higher than v2 and zero facts lost."
+    }
+  }
+]

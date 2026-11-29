@@ -87,7 +87,7 @@ for (const quality of [undefined, {}, { overall_status: "not_run" }, {
 }
 
 test("applyQualityGateResult links the full quality log artifact", () => {
-  const artifactUrl = "https://github.com/github/awesome-copilot/actions/runs/123/artifacts/456";
+  const artifactUrl = "https://github.com/nam925/awesome-agent-skills/actions/runs/123/artifacts/456";
   const result = applyQualityGateResult(
     {
       valid: true,
@@ -524,7 +524,7 @@ function buildIssueBody({ ref, sha }) {
     "- [x] The plugin lives in a public GitHub repository.",
     "- [x] The ref and/or sha I provided is immutable (release tag and/or full 40-character commit SHA), not a branch.",
     "- [x] This submission follows this repository's contribution, security, and responsible AI policies.",
-    "- [x] This plugin is not already listed in the Awesome Copilot marketplace.",
+    "- [x] This plugin is not already listed in the Awesome Agent Skills marketplace.",
     "",
   ].join("\n");
 }

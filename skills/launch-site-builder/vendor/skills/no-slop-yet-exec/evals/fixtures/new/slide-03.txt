@@ -1,0 +1,28 @@
+[label] Roadmap on a Page
+[title] 52 weeks, four lanes, five gates. The partner leads the harness build, then hands ownership to internal teams
+[body] Q1  ·  weeks 0–13
+[body] Q2  ·  weeks 13–26
+[body] Q3  ·  weeks 26–39
+[body] Q4  ·  weeks 39–52
+[body] Mobilise → foundation guardrails
+[body] CI gates & evidence
+[body] Scale-out & handover
+[body] Continuous hardening  ·  AI Platform Team owns
+[body] Wave A: Quality · Security · Supply Chain
+[body] Wave B: Compliance · Arch · Risk · Readiness
+[body] Wave C: Operability · Spec · Run
+[body] Pilot pod · 1 domain · Tier 2–3
+[body] Central roles hired / seconded
+[body] Domains 2–3
+[body] Domains 4–6 + junior pathway
+[body] Assurance Pack schema
+[body] Change authority replaces CAB (T2–3)
+[body] Quarterly autonomy reviews
+[body] Partner-led build
+[body] Co-build agents
+[body] Advisory & assurance reviews
+[body] G1  wk 8 | Pilot squad live on harness
+[body] G2  wk 16 | Harness production-grade
+[body] G3  wk 28 | Panel gating Tier 2–3
+[body] G4  wk 36 | Pack accepted as change record
+[body] G5  wk 52 | All six domains on AIDLC

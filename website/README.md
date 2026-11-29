@@ -1,6 +1,6 @@
-# Awesome GitHub Copilot website
+# Awesome Agent Skills website
 
-Astro + Starlight site published to <https://awesome-copilot.github.com/>.
+Astro + Starlight site published to <https://nam925.github.io/awesome-agent-skills/>.
 
 ## Local development
 

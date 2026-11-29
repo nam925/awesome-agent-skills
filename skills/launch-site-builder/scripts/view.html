@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>view</title>
+<!-- Layout viewer for review screenshots. Copy to the project root as _view.html
+     (git-ignored), open http://127.0.0.1:5173/_view.html?w=1440&h=900&s=0.6
+     or ?w=390&h=844&s=0.62. In the console: go('chapter-id', 0.2); tkm(). -->
+<style>body{margin:0;background:#000;overflow:hidden}iframe{border:0;transform-origin:0 0;position:absolute;top:0;left:0}</style></head>
+<body><iframe id="f"></iframe>
+<script>
+const p = new URLSearchParams(location.search);
+const w = +(p.get('w') || 1440), h = +(p.get('h') || 900), s = +(p.get('s') || 0.6);
+const f = document.getElementById('f');
+f.width = w; f.height = h; f.style.transform = `scale(${s})`;
+f.src = p.get('u') || '/';
+window.go = (id, frac = 0) => { const d = f.contentDocument, el = d.getElementById(id); const y = el.getBoundingClientRect().top + f.contentWindow.scrollY + el.offsetHeight * frac; f.contentWindow.scrollTo(0, y); return y; };
+window.tkm = () => f.contentWindow.__tkm;
+</script></body></html>

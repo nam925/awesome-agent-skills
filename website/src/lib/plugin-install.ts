@@ -3,6 +3,6 @@ export function buildVSCodePluginInstallUrl(pluginName: string): string {
     throw new Error(`Invalid marketplace plugin name: ${pluginName}`);
   }
 
-  const query = new URLSearchParams({ source: "github/awesome-copilot", plugin: pluginName });
+  const query = new URLSearchParams({ source: "nam925/awesome-agent-skills", plugin: pluginName });
   return `vscode://chat-plugin/install?${query}`;
 }

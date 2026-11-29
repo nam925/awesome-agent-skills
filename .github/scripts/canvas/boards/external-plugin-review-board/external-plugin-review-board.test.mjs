@@ -17,7 +17,7 @@ test("external-plugin review prompts and guidance assess Copilot workflows acros
             canvasId: "external-plugin-review-board",
             guidancePath: "guidance.md",
             history: [],
-            repo: "github/awesome-copilot",
+            repo: "nam925/awesome-agent-skills",
         }),
     ];
     for (const prompt of prompts) {
@@ -42,7 +42,7 @@ test("external-plugin review prompts and guidance assess Copilot workflows acros
 });
 
 test("external-plugin-review-board excludes items with pending decisions from AI review", () => {
-    const store = new BoardStore("unused", "github/awesome-copilot");
+    const store = new BoardStore("unused", "nam925/awesome-agent-skills");
     store.state.items = {
         "1": { number: 1, labels: ["ready-for-review"], reviewStatus: "unreviewed" },
         "2": { number: 2, labels: ["ready-for-review"], reviewStatus: "unreviewed", pendingDecision: { kind: "approve" } },

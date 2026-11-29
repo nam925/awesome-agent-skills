@@ -96,8 +96,8 @@ function sampleItem(id, revision, overrides = {}) {
 
 function snapshot(items, snapshotSequence = 0) {
     return {
-        selected: 1, repo: "github/awesome-copilot",
-        reports: [{ number: 1, title: "Report", state: "open", url: "https://github.com/github/awesome-copilot/issues/1" }],
+        selected: 1, repo: "nam925/awesome-agent-skills",
+        reports: [{ number: 1, title: "Report", state: "open", url: "https://github.com/nam925/awesome-agent-skills/issues/1" }],
         columns: [{ id: "unreviewed", label: "Unreviewed" }, { id: "separate", label: "Separate" }, { id: "consolidate", label: "Consolidate" }],
         items, snapshotSequence,
     };
@@ -555,7 +555,7 @@ function otherReport(items) {
     const result = snapshot(items);
     return { ...result, selected: 2, reports: [...result.reports, {
         number: 2, title: "Other report", state: "open",
-        url: "https://github.com/github/awesome-copilot/issues/2",
+        url: "https://github.com/nam925/awesome-agent-skills/issues/2",
     }] };
 }
 

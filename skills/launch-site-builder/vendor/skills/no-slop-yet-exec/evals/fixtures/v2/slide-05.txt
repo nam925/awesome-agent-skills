@@ -1,0 +1,24 @@
+[label] Starting Point: Two Clients, Two Paths
+[title] The architecture is sound, but most guardrails today sit in tool defaults and on individual laptops
+[body] 01  The Harness
+[body] CURRENT PATHS TO THE MODEL
+[body] Engineers | ~200 across six domains · Entra ID
+[body] Claude Code | CLI · IDE
+[body] Bifrost | routing · caching · cost
+[body] Amazon Bedrock | Claude models
+[body] Kiro | IDE · CLI
+[body] Amazon Bedrock | Kiro-managed routing
+[body] Both paths then converge on Git → CI/CD → production with no record of which changes were AI-authored, by which agent, under which policy.
+[body] WHAT “HARNESS” MEANS HERE | The identity, policy, context, tool, execution, pipeline and evidence controls around every AI session and agent. They define what an AI can see, do and ship, instead of tool defaults.
+[body] GAPS TO CLOSE
+[body] Two control planes
+[body] Cost, audit and model policy for Kiro sit outside Bifrost.
+[body] Policy lives on the laptop
+[body] Unmanaged settings can be edited or bypassed by the user.
+[body] No single standards source
+[body] CLAUDE.md and Kiro steering will drift by squad and repo.
+[body] Any engineer can add an MCP server, plugin or skill.
+[body] No AI provenance
+[body] The pipeline can't tell AI-authored from human-authored change.
+[body] Evidence is scattered
+[body] No single record exists for audit or second line.

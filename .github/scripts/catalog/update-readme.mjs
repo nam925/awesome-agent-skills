@@ -451,7 +451,7 @@ function generateSkillsSection(skillsDir) {
 
     content += `| [${
       skill.name
-    }](${link})<br />\`gh skills install github/awesome-copilot ${
+    }](${link})<br />\`gh skills install nam925/awesome-agent-skills ${
       skill.folder
     }\` | ${formatTableCell(skill.description)} | ${assetsList} |\n`;
   }
@@ -613,7 +613,7 @@ function generatePluginsSection(pluginsDir) {
 
   const publishedManifestUrl = `${publishedArtifactBaseUrl}/.github/plugin/marketplace.json`;
   const sourceTreeUrl =
-    "https://github.com/github/awesome-copilot/tree/main/plugins";
+    "https://github.com/nam925/awesome-agent-skills/tree/main/plugins";
   const pluginLinkGuidance = [
     "",
     `- Published marketplace manifest (tool-facing): \`${publishedManifestUrl}\``,

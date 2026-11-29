@@ -7,13 +7,13 @@ const source = await readFile(new URL("../../../../extensions/external-plugin-re
 const html = await readFile(new URL("../../../../extensions/external-plugin-rereview-board/public/index.html", import.meta.url), "utf8");
 const item = (id, changes = {}) => ({
     id, name: `plugin-${id}`, repo: `owner/plugin-${id}`, version: "1.0.0", closedDate: "2026-05-19", days: 0,
-    url: `https://github.com/github/awesome-copilot/issues/${id}`, revision: `revision-${id}`,
+    url: `https://github.com/nam925/awesome-agent-skills/issues/${id}`, revision: `revision-${id}`,
     column: "unreviewed", note: "", reason: "", review: null, queueId: null, publication: null,
     evidence: { reasons: [], plugin: { name: `plugin-${id}`, version: "1.0.0" }, comments: [], issue: { title: "Submission", body: "Original text" } },
     ...changes,
 });
 const snapshot = () => ({
-    repo: "github/awesome-copilot", selected: 6487, snapshotSequence: 1,
+    repo: "nam925/awesome-agent-skills", selected: 6487, snapshotSequence: 1,
     reports: [{ number: 6487, title: "Queue" }],
     columns: [
         { id: "unreviewed", label: "Unreviewed" },
@@ -230,7 +230,7 @@ test("upstream request drafts target the verified source repo with public metada
     const url = new URL(request.href);
     assert.equal(url.origin, "https://github.com");
     assert.equal(url.pathname, "/owner/plugin-1/issues/new");
-    assert.match(url.searchParams.get("title"), /Awesome Copilot.*plugin-1/);
+    assert.match(url.searchParams.get("title"), /Awesome Agent Skills.*plugin-1/);
     const body = url.searchParams.get("body");
     assert.match(body, /submit a pull request.*latest suitable supported plugin version/);
     assert.match(body, /Version: 1.0.0/);
@@ -240,7 +240,7 @@ test("upstream request drafts target the verified source repo with public metada
     assert.match(body, /#updating-listed-external-plugins-via-pr/);
     assert.match(body, /inspection was incomplete/);
     assert.doesNotMatch(body, /PRIVATE-|STAGED-|AI-RATIONALE|SENSITIVE-RAW-API-ERROR/);
-    assert.equal(new URL(nodes.get("upstream-requests").href).searchParams.get("q"), 'is:issue "Awesome Copilot"');
+    assert.equal(new URL(nodes.get("upstream-requests").href).searchParams.get("q"), 'is:issue "Awesome Agent Skills"');
     await request.fire("click");
     assert.equal(target.column, "unreviewed");
     assert.equal(nodes.get("confirmation").open, false);

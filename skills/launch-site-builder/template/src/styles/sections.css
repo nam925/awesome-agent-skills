@@ -1,0 +1,1036 @@
+/* Stage, chapters and per-section layout (SPEC 2, 5.7–5.10). */
+
+/* ---------- Stage: fixed 3D canvas behind the document ---------- */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--night-walnut);
+  pointer-events: none;
+}
+
+.stage__poster,
+.stage__poster img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 400ms ease;
+}
+
+.stage__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.stage.is-live .stage__canvas {
+  opacity: 1;
+}
+
+.stage.is-live .stage__poster {
+  opacity: 0;
+}
+
+.stage.is-snapping .stage__canvas {
+  opacity: 0;
+  transition-duration: 0ms;
+}
+
+/* v3: a soft scrim on the copy side. The office behind the cube is brighter
+   than the old empty room, so the copy keeps AA contrast over the live scene. */
+.stage::before,
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.stage::before {
+  background: linear-gradient(90deg, rgb(14 11 9 / 0.82) 0%, rgb(14 11 9 / 0.66) 40%, rgb(14 11 9 / 0) 66%);
+}
+
+.stage::after {
+  background: linear-gradient(270deg, rgb(14 11 9 / 0.82) 0%, rgb(14 11 9 / 0.66) 40%, rgb(14 11 9 / 0) 66%);
+}
+
+:root:is([data-chapter='tilt'], [data-chapter='path'], [data-chapter='team'], [data-chapter='specs']) .stage::before,
+:root:is([data-chapter='glow'], [data-chapter='sources'], [data-chapter='trust'], [data-chapter='faq']) .stage::after {
+  opacity: 1;
+}
+
+@media (max-width: 899px) {
+  /* Phones: copy sits under the cube, so darken the lower part of the frame instead. */
+  .stage::before {
+    background: linear-gradient(180deg, rgb(14 11 9 / 0) 28%, rgb(14 11 9 / 0.65) 52%, rgb(14 11 9 / 0.85) 100%);
+  }
+
+  .stage::after {
+    display: none;
+  }
+
+  :root:not([data-chapter='wake']):not([data-chapter='waitlist']) .stage::before {
+    opacity: 1;
+  }
+}
+
+/* ---------- Header, rail, footer ---------- */
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: var(--space-5) var(--margin);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 72;
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: 0.01em;
+}
+
+.rail {
+  position: fixed;
+  right: 18px;
+  top: 25vh;
+  height: 50vh;
+  width: 2px;
+  z-index: 2;
+  background: var(--grain);
+}
+
+.rail__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--glow-color);
+  transform-origin: bottom;
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scrims extend past the copy; never let them widen the page. `clip` keeps sticky working. */
+main {
+  overflow-x: clip;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  padding: var(--space-4) var(--margin) var(--space-5);
+  border-top: 1px solid var(--grain);
+  background: var(--night-walnut);
+  color: var(--dust);
+  font-size: var(--step-small);
+}
+
+.site-footer .wordmark {
+  color: var(--linen);
+  margin-right: auto;
+}
+
+/* ---------- Chapters ---------- */
+.chapter {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: center;
+  min-height: calc(var(--weight, 1) * 100svh);
+  max-width: calc(var(--max) + 2 * var(--margin));
+  margin: 0 auto;
+  padding: var(--space-9) var(--margin);
+}
+
+.chapter__copy {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: var(--caption);
+  min-width: 0;
+}
+
+.chapter__copy > *,
+.faq,
+.faq details,
+.faq__body {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.chapter__copy--wide {
+  max-width: 40rem;
+}
+
+/* Local scrim behind copy only, so text keeps contrast over any frame. */
+.chapter__copy::before {
+  content: '';
+  position: absolute;
+  inset: -14% -22%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(28 22 18 / 0.86), rgb(28 22 18 / 0.72) 60%, rgb(28 22 18 / 0));
+}
+
+.chapter--left .chapter__copy {
+  grid-column: 1 / span 5;
+}
+
+.chapter--left .chapter__copy--wide {
+  grid-column: 1 / span 6;
+}
+
+.chapter--right .chapter__copy {
+  grid-column: 8 / span 5;
+}
+
+.chapter--right .chapter__copy--wide {
+  grid-column: 7 / span 6;
+}
+
+.chapter--center .chapter__copy {
+  grid-column: 1 / -1;
+  justify-self: center;
+  align-items: center;
+  text-align: center;
+  max-width: 40rem;
+}
+
+.chapter__copy--sticky {
+  align-self: start;
+  position: sticky;
+  top: max(14svh, 88px);
+  margin-top: 6svh;
+}
+
+/* ---------- 2.1 Hero ---------- */
+#wake {
+  align-items: end;
+  padding-bottom: max(6svh, var(--space-7));
+}
+
+#wake .hero {
+  max-width: 64rem;
+  gap: var(--space-5);
+}
+
+.hero::before {
+  inset: -10% -12%;
+}
+
+.hero__title {
+  font-size: var(--step-display);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  color: color-mix(in oklch, var(--linen) 85%, var(--glow-color));
+}
+
+.hero__title .line {
+  display: block;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+.scroll-cue {
+  position: relative;
+  width: 1px;
+  height: 48px;
+  background: var(--grain);
+  overflow: hidden;
+}
+
+.scroll-cue__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--glow-color);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+/* Load moment. The headline and lead are visible from the first paint (they are
+   the page's LCP); the cube "lights" the headline by shifting it from Dust to
+   Linen. Only the buttons fade in, and a CSS fallback reveals them after 2.5 s
+   even if the script fails. */
+.js:not(.reduce):not(.wake-done) .hero__title {
+  color: var(--dust);
+}
+
+.js:not(.reduce) [data-wake-actions] {
+  opacity: 0;
+  animation: wake-fallback 0.4s ease 2.5s forwards;
+}
+
+.js.wake-done [data-wake-actions] {
+  animation: none;
+}
+
+@keyframes wake-fallback {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- 2.2 Tilt ---------- */
+#tilt {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  max-width: none;
+}
+
+.tilt__pin {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: center;
+  height: 100svh;
+  max-width: calc(var(--max) + 2 * var(--margin));
+  margin: 0 auto;
+  padding: 0 var(--margin);
+}
+
+.tilt__pin .chapter__copy {
+  grid-column: 1 / span 5;
+}
+
+.tilt__captions {
+  display: grid;
+}
+
+.tilt__beat {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.tilt__beat.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.no-js .tilt__beat,
+.reduce .tilt__beat {
+  grid-area: auto;
+  opacity: 1;
+  visibility: visible;
+}
+
+.tilt__caption {
+  font-size: var(--step-lead);
+  line-height: 1.5;
+}
+
+.readout {
+  color: var(--dust);
+}
+
+.readout .num {
+  color: var(--linen);
+  font-size: 1.5rem;
+}
+
+.switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+
+.switcher__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--dust);
+}
+
+.switcher__option input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.switcher__option span {
+  padding: var(--space-1) 0;
+  border-bottom: 2px solid transparent;
+}
+
+.switcher__option input:checked + span {
+  color: var(--linen);
+  border-bottom-color: var(--glow-color);
+}
+
+.switcher__option input:focus-visible + span {
+  outline: 2px solid var(--linen);
+  outline-offset: 3px;
+}
+
+/* Calm mode: the three beats become stacked blocks (no pin). */
+.reduce .tilt__pin {
+  height: auto;
+  padding-top: var(--space-9);
+  padding-bottom: var(--space-9);
+}
+
+.reduce .tilt__captions {
+  gap: 0;
+}
+
+.reduce .tilt__beat {
+  min-height: 80svh;
+  justify-content: center;
+}
+
+/* ---------- 2.3 Glow ---------- */
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.legend__bar {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--glow-plenty) 0%, var(--glow-pace) 45%, var(--glow-low) 70%, var(--glow-out) 100%);
+}
+
+.legend__marker {
+  position: absolute;
+  top: -6px;
+  left: calc(var(--glow) * 100%);
+  width: 2px;
+  height: 20px;
+  background: var(--linen);
+  transform: translateX(-1px);
+}
+
+.legend__stops {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--step-small);
+  color: var(--dust);
+}
+
+.legend__now strong {
+  color: var(--linen);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  align-self: flex-start;
+  font-weight: 700;
+}
+
+.badge__ring {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--glow-color);
+}
+
+.badge__ring::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--glow-color);
+  opacity: 0;
+}
+
+.badge[data-reset-pulse='on'] .badge__ring::after {
+  animation: reset-pulse var(--pulse) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.reduce .badge__ring {
+  background: var(--glow-color);
+}
+
+.reduce .badge[data-reset-pulse='on'] .badge__ring::after {
+  animation: none;
+}
+
+@keyframes reset-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* ---------- 2.4 Path ---------- */
+.steps {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-left: 52px;
+}
+
+/* The line sits between the number column and the text, so it never runs
+   through a numeral and needs no masking box behind it. */
+.steps::before,
+.steps::after {
+  content: '';
+  position: absolute;
+  left: 35px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--grain);
+}
+
+.steps::after {
+  background: var(--glow-color);
+  transform: scaleY(var(--fill));
+  transform-origin: top;
+}
+
+.step {
+  position: relative;
+  color: var(--dust);
+  transition: color 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.step h3 {
+  display: flex;
+  align-items: baseline;
+}
+
+.step__n {
+  position: absolute;
+  left: -52px;
+  width: 24px;
+  text-align: right;
+  font-family: var(--font-display);
+  font-variation-settings: 'opsz' 72;
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  transition: color 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.step[aria-current='step'],
+.step.is-done {
+  color: var(--linen);
+}
+
+.step[aria-current='step'] .step__n,
+.step.is-done .step__n {
+  color: var(--glow-color);
+}
+
+/* ---------- v3: Sources ---------- */
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-5) 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.sources li {
+  padding: 6px 12px;
+  border: 1px solid var(--grain);
+  border-radius: 999px;
+  color: var(--linen);
+  background: rgb(14 11 9 / 0.85);
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.sources li[data-active] {
+  /* Outline sits outside the chip, so the glow colour never sits behind the text. */
+  outline: 1.5px solid var(--glow-color);
+  outline-offset: 2px;
+}
+
+#team .readout {
+  color: var(--linen);
+}
+
+/* ---------- 2.5 Trust ---------- */
+.claims > div {
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--grain);
+}
+
+.claims > div:last-child {
+  border-bottom: 1px solid var(--grain);
+}
+
+.claims dt {
+  font-size: var(--step-h3);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: var(--space-2);
+}
+
+.trust__id {
+  color: var(--dust);
+}
+
+.trust__id .num {
+  color: var(--linen);
+}
+
+/* ---------- 2.6 Specs ---------- */
+.specsheet {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.specsheet th,
+.specsheet td {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--grain);
+  text-align: left;
+  vertical-align: top;
+}
+
+.specsheet tr:first-child th,
+.specsheet tr:first-child td {
+  border-top: 1px solid var(--grain);
+}
+
+.specsheet th {
+  width: 34%;
+  padding-right: var(--space-4);
+  font-weight: 400;
+  color: var(--dust);
+}
+
+.battery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.battery__head {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.battery__value {
+  min-width: 3.2ch;
+  font-size: var(--step-number);
+  line-height: 1;
+}
+
+.battery__track {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--grain);
+  overflow: hidden;
+}
+
+.battery__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--glow-color);
+  transform: scaleX(var(--battery, 0));
+  transform-origin: left;
+}
+
+/* ---------- 2.7 FAQ ---------- */
+.faq details {
+  border-bottom: 1px solid var(--grain);
+}
+
+.faq details:first-child {
+  border-top: 1px solid var(--grain);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 64px;
+  padding: var(--space-3) 0;
+  font-size: var(--step-lead);
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background:
+    linear-gradient(var(--linen), var(--linen)) center / 16px 2px no-repeat,
+    linear-gradient(var(--linen), var(--linen)) center / 2px 16px no-repeat;
+  transition: transform 180ms ease;
+}
+
+.faq details[open] summary::after {
+  transform: rotate(135deg);
+}
+
+.faq__body {
+  overflow: hidden;
+}
+
+.faq details:not([open]) .faq__body {
+  display: none;
+}
+
+.faq__body pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.faq__body > * + * {
+  margin-top: var(--space-3);
+}
+
+.faq__body > :last-child {
+  margin-bottom: var(--space-5);
+}
+
+/* ---------- 2.8 Waitlist ---------- */
+#waitlist {
+  align-items: start;
+  padding-top: max(30svh, 240px);
+  padding-bottom: var(--space-7);
+}
+
+#waitlist .waitlist {
+  gap: var(--space-3);
+  max-width: 46rem;
+}
+
+#waitlist .lead {
+  max-width: 44rem;
+}
+
+.waitlist {
+  width: 100%;
+}
+
+.panel {
+  position: relative;
+  width: 100%;
+  max-width: 42rem;
+  padding: var(--space-6);
+  margin-top: var(--space-3);
+  text-align: left;
+  background: var(--shell);
+  border: 1px solid var(--grain);
+  border-radius: var(--radius-panel);
+  /* Neutral elevation; the cube light already tints the scene behind the panel. */
+  box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.6);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.field label,
+.field legend {
+  font-weight: 700;
+  padding: 0;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--dust);
+  margin-left: var(--space-2);
+}
+
+.field input[type='email'],
+.field input[type='text'] {
+  height: 52px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--grain);
+  border-radius: var(--radius-control);
+  background: var(--night-walnut);
+  color: var(--linen);
+  font: inherit;
+  width: 100%;
+}
+
+.field input[type='email']:focus-visible {
+  border-color: var(--glow-color);
+  outline: 2px solid var(--linen);
+  outline-offset: 2px;
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--glow-out);
+}
+
+.field__error,
+.form__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--step-small);
+  color: var(--glow-out);
+  max-width: none;
+}
+
+.field__error::before,
+.form__error::before {
+  content: '!';
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--glow-out);
+  color: var(--night-walnut);
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.field__error[hidden],
+.form__error[hidden] {
+  display: none;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  margin-top: var(--space-1);
+}
+
+.field .check {
+  font-weight: 400;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--glow-color);
+}
+
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form__status:empty {
+  display: none;
+}
+
+.form__status {
+  font-size: var(--step-lead);
+  line-height: 1.5;
+}
+
+.form__status strong {
+  color: var(--linen);
+  word-break: break-all;
+}
+
+.nojs-msg {
+  display: none;
+  margin-top: var(--space-4);
+  font-weight: 700;
+}
+
+.nojs-msg:target {
+  display: block;
+}
+
+.nojs-msg--error {
+  color: var(--glow-out);
+}
+
+/* ---------- Responsive: tablets and phones ---------- */
+@media (max-width: 899px) {
+  .rail {
+    display: none;
+  }
+
+  .chapter,
+  .tilt__pin {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chapter {
+    align-items: start;
+    padding-top: 54svh;
+    padding-bottom: var(--space-8);
+  }
+
+  .chapter--left .chapter__copy,
+  .chapter--right .chapter__copy,
+  .chapter--left .chapter__copy--wide,
+  .chapter--right .chapter__copy--wide,
+  .tilt__pin .chapter__copy {
+    grid-column: 1 / -1;
+    max-width: 40rem;
+  }
+
+  .chapter__copy--sticky {
+    position: relative;
+    top: auto;
+    margin-top: 0;
+  }
+
+  /* Phones: copy often scrolls over the scene, so the scrim is a solid band
+     behind the text with soft top and bottom edges. */
+  .chapter__copy::before {
+    inset: -40px calc(-1 * var(--margin));
+    background: linear-gradient(
+      rgb(28 22 18 / 0),
+      rgb(28 22 18 / 0.86) 56px,
+      rgb(28 22 18 / 0.86) calc(100% - 40px),
+      rgb(28 22 18 / 0)
+    );
+  }
+
+  .hero::before {
+    inset: -24px calc(-1 * var(--margin));
+  }
+
+  #wake {
+    align-items: end;
+    padding-top: 0;
+  }
+
+  .tilt__pin {
+    align-items: end;
+    padding-bottom: max(6svh, var(--space-6));
+  }
+
+  .reduce .tilt__pin {
+    padding-top: 54svh;
+  }
+
+  .reduce .tilt__beat {
+    min-height: 60svh;
+    justify-content: flex-start;
+  }
+
+  #waitlist {
+    padding-top: 50svh;
+  }
+
+  .panel {
+    padding: var(--space-5);
+  }
+
+  .checks {
+    gap: 0 var(--space-5);
+  }
+
+  #waitlist {
+    padding-bottom: var(--space-5);
+  }
+
+  /* One row on phones: the copyright line already carries the product name. */
+  .site-footer {
+    gap: 0 var(--space-5);
+    padding-bottom: var(--space-4);
+  }
+
+  .site-footer .wordmark {
+    display: none;
+  }
+
+  .site-footer > span:not(.wordmark) {
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__actions {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .specsheet th {
+    width: 38%;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .chapter__copy::before {
+    background: rgb(28 22 18 / 0.92);
+    inset: -16px -20px;
+    border-radius: var(--radius-panel);
+  }
+}
+
+/* No WebGL / context lost: keep the poster, swap to chapter stills. */
+.stage.is-fallback .stage__canvas {
+  display: none;
+}

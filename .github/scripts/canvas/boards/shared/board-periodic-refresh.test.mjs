@@ -8,7 +8,7 @@ import { test } from "node:test";
 import { startBoardServer } from "../../../../extensions/open-pr-board/lib/server.mjs";
 
 const INTERVAL = 15 * 60 * 1000;
-const repo = "github/awesome-copilot";
+const repo = "nam925/awesome-agent-skills";
 
 test("shared server consumers without a refresh route never poll or report refresh errors", async (t) => {
     t.mock.timers.enable({ apis: ["setInterval"] });

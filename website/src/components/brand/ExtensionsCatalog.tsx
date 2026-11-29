@@ -46,9 +46,9 @@ import { useCatalogPageFocus } from "./useCatalogPageFocus";
 import { buildVSCodePluginInstallUrl } from "../../lib/plugin-install";
 
 const CONTRIBUTE_URL =
-  "https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md#adding-canvas-extensions";
+  "https://github.com/nam925/awesome-agent-skills/blob/main/CONTRIBUTING.md#adding-canvas-extensions";
 
-const REQUEST_URL = "https://github.com/github/awesome-copilot/issues/new";
+const REQUEST_URL = "https://github.com/nam925/awesome-agent-skills/issues/new";
 
 /** An extension record as emitted into public/data/extensions.json. */
 export type ExtensionItem = {

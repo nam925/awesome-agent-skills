@@ -5,7 +5,7 @@ import { buildDetailToc } from "../../components/brand/DetailChassis";
 import { instructions, searchIndex } from "../../lib/site-data";
 import { loadDetailPage } from "../../lib/detail-page";
 
-const RAW_BASE = "https://raw.githubusercontent.com/github/awesome-copilot/main";
+const RAW_BASE = "https://raw.githubusercontent.com/nam925/awesome-agent-skills/main";
 
 interface Item {
   id: string;
@@ -54,7 +54,7 @@ const downloadUrl = RAW_BASE + "/" + item.path;
 ---
 
 <BaseLayout
-  title={labelOf(item) + " | Awesome GitHub Copilot"}
+  title={labelOf(item) + " | Awesome Agent Skills"}
   description={item.description}
 >
   <InstructionDetail

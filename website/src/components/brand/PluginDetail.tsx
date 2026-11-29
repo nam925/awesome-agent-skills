@@ -80,8 +80,8 @@ const KIND_LABELS: Record<string, string> = {
 const kindLabel = (kind: string) =>
   KIND_LABELS[kind] ?? kind.charAt(0).toUpperCase() + kind.slice(1);
 
-const GITHUB_TREE_BASE = "https://github.com/github/awesome-copilot/tree/main";
-const GITHUB_BLOB_BASE = "https://github.com/github/awesome-copilot/blob/main";
+const GITHUB_TREE_BASE = "https://github.com/nam925/awesome-agent-skills/tree/main";
+const GITHUB_BLOB_BASE = "https://github.com/nam925/awesome-agent-skills/blob/main";
 
 /** Fall back to the trailing path segment when an item carries no title. */
 function itemTitle(item: PluginIncludedItem): string {

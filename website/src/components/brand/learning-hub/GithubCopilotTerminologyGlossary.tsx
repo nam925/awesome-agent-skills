@@ -32,7 +32,7 @@ type GlossaryTerm = {
 };
 
 const articleBaseUrl =
-  "https://awesome-copilot.github.com/learning-hub/github-copilot-terminology-glossary/";
+  "https://nam925.github.io/awesome-agent-skills/learning-hub/github-copilot-terminology-glossary/";
 
 const frontMatterExample = `---
 name: 'React Component Generator'
@@ -118,7 +118,7 @@ const coreTerms: GlossaryTerm[] = [
     definition: [
       {
         type: "paragraph",
-        text: "**Note**: Collections are a concept specific to the Awesome GitHub Copilot repository and are not part of standard GitHub Copilot terminology.",
+        text: "**Note**: Collections are a concept specific to the Awesome Agent Skills repository and are not part of standard GitHub Copilot terminology.",
       },
       {
         type: "paragraph",
@@ -126,7 +126,7 @@ const coreTerms: GlossaryTerm[] = [
       },
       {
         type: "paragraph",
-        text: "**Example**: The “Awesome Copilot” collection bundles meta-skills for discovering and generating GitHub Copilot customizations.",
+        text: "**Example**: The “Awesome Agent Skills” collection bundles meta-skills for discovering and generating GitHub Copilot customizations.",
       },
       {
         type: "paragraph",
@@ -140,7 +140,7 @@ const coreTerms: GlossaryTerm[] = [
     definition: [
       {
         type: "paragraph",
-        text: "See [Agent](#agent). The term “custom” emphasizes that these are user-defined configurations rather than GitHub Copilot’s default behavior. Custom agents can be created by anyone and shared via repositories like Awesome GitHub Copilot.",
+        text: "See [Agent](#agent). The term “custom” emphasizes that these are user-defined configurations rather than GitHub Copilot’s default behavior. Custom agents can be created by anyone and shared via repositories like Awesome Agent Skills.",
       },
     ],
   },
@@ -486,7 +486,7 @@ const platformTerms: GlossaryTerm[] = [
 ];
 
 const contributionNote =
-  "**Have a term you’d like to see added?** Contributions are welcome! See our [Contributing Guidelines](https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md) for how to suggest additions to this glossary.";
+  "**Have a term you’d like to see added?** Contributions are welcome! See our [Contributing Guidelines](https://github.com/nam925/awesome-agent-skills/blob/main/CONTRIBUTING.md) for how to suggest additions to this glossary.";
 
 const articleSections: TocSection[] = [
   { id: "core-concepts", label: "Core Concepts" },

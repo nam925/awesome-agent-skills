@@ -1,0 +1,13 @@
+# Tokenometer
+
+> A small glowing cube for your desk that shows how many AI credits you have left (Kiro, AWS Bedrock, GitHub Copilot). The glow moves from green to red as credits run out.
+
+## How it works
+
+- A scheduled GitHub Action in your own repository reads your usage. Provider keys stay in your GitHub secrets.
+- It sends only the numbers, tagged with an opaque device ID, to the Tokenometer relay.
+- The phone app picks them up and passes them to the cube over Bluetooth Low Energy.
+
+## Waitlist
+
+- [Join the waitlist](/#waitlist): one email when pre-orders open.

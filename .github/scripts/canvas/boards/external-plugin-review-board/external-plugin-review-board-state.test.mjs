@@ -16,7 +16,7 @@ function issue(number, labels = []) {
     number,
     title: `[External Plugin]: Example ${number}`,
     author: "contributor",
-    url: `https://github.com/github/awesome-copilot/issues/${number}`,
+    url: `https://github.com/nam925/awesome-agent-skills/issues/${number}`,
     labels: ["external-plugin", "ready-for-review", ...labels],
   };
 }
@@ -24,7 +24,7 @@ function issue(number, labels = []) {
 async function createStore(t) {
   const dir = await mkdtemp(path.join(os.tmpdir(), "epr-board-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
-  return new BoardStore(path.join(dir, "board.json"), "github/awesome-copilot");
+  return new BoardStore(path.join(dir, "board.json"), "nam925/awesome-agent-skills");
 }
 
 test("first-party submissions are fast-tracked to accept on refresh", async (t) => {
@@ -120,7 +120,7 @@ test("blocked reasons match eligibility, including conflicting labels and missin
 });
 
 test("a fixes request remains separate from close-based decisions until its label appears", async () => {
-  const store = new BoardStore("unused", "github/awesome-copilot");
+  const store = new BoardStore("unused", "nam925/awesome-agent-skills");
   store.commit = async () => {};
   store.state.items["42"] = {
     number: 42,
@@ -149,7 +149,7 @@ test("a fixes request remains separate from close-based decisions until its labe
 });
 
 test("pending intake cards stay visible but become review-eligible only when ready", () => {
-  const store = new BoardStore("unused", "github/awesome-copilot");
+  const store = new BoardStore("unused", "nam925/awesome-agent-skills");
   const existingReview = { recommendation: "needs-review", rationale: "Keep this review." };
   const queuedReview = { recommendation: "accept", rationale: "Keep the queued card's prior review." };
   store.state.items = {

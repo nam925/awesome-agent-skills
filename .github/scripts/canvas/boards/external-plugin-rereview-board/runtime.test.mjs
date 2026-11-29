@@ -6,10 +6,10 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import vm from "node:vm";
 
 const directory = fileURLToPath(new URL("../../../../extensions/external-plugin-rereview-board/", import.meta.url));
-const fakeIssue = { number: 12, title: "Queue", body: "Snapshot", html_url: "https://github.com/github/awesome-copilot/issues/12", state: "open" };
+const fakeIssue = { number: 12, title: "Queue", body: "Snapshot", html_url: "https://github.com/nam925/awesome-agent-skills/issues/12", state: "open" };
 const fakeRow = {
     id: 8, name: "example", repo: "owner/example", version: "2.0.0", closedDate: "2026-05-19", days: 0,
-    url: "https://github.com/github/awesome-copilot/issues/8",
+    url: "https://github.com/nam925/awesome-agent-skills/issues/8",
     evidence: {
         hash: "evidence", reasons: [], plugin: { name: "example" }, comments: [],
         issue: { body: "Submission", title: "Example", closedAt: "2026-05-19T00:00:00Z", labels: [] },
@@ -26,7 +26,7 @@ async function load(t, failure = false) {
         preflight: async () => ({ issue: structuredClone(fakeIssue), evidence: structuredClone(fakeRow.evidence) }),
         maintainer: async () => "maintainer",
         post: async (id, body) => {
-            const result = { body, html_url: `https://github.com/github/awesome-copilot/issues/${id}#issuecomment-99`, user: { login: "maintainer" } };
+            const result = { body, html_url: `https://github.com/nam925/awesome-agent-skills/issues/${id}#issuecomment-99`, user: { login: "maintainer" } };
             posts.push(result);
             return result;
         },
@@ -109,7 +109,7 @@ test("runtime serves authenticated UI and only exposes read/import/background ac
     const published = await ui("publish", { token: preview.value.token });
     assert.equal(published.status, 200);
     assert.equal(posts.length, 1);
-    assert.equal(posts[0].html_url, "https://github.com/github/awesome-copilot/issues/8#issuecomment-99");
+    assert.equal(posts[0].html_url, "https://github.com/nam925/awesome-agent-skills/issues/8#issuecomment-99");
     assert.ok(!posts[0].body.includes("PRIVATE-NOTE"));
 });
 

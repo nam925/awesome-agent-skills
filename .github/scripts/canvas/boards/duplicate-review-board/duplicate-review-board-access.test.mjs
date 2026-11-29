@@ -22,7 +22,7 @@ const reportBody = `#### Group 1: Testing
 const issues = new Map([12, 13].map((number) => [number, {
     number,
     title: "Duplicate Resource Review",
-    html_url: `https://github.com/github/awesome-copilot/issues/${number}`,
+    html_url: `https://github.com/nam925/awesome-agent-skills/issues/${number}`,
     state: "open",
     body: reportBody,
 }]));

@@ -37,7 +37,7 @@ const item = (href, category = "Extensions", description = "") => ({
 });
 
 test("canonical URL formatting merges, but case, types, IDs and anchors stay distinct", () => {
-  assert.equal(hrefKey("https://awesome-copilot.github.com/skill/%61gent/index.html"), hrefKey("/skill/agent/"));
+  assert.equal(hrefKey("https://nam925.github.io/awesome-agent-skills/skill/%61gent/index.html"), hrefKey("/skill/agent/"));
   assert.equal(hrefKey("/skill//agent/"), hrefKey("/skill/agent"));
   assert.notEqual(hrefKey("/skill/Agent/"), hrefKey("/skill/agent/"));
   assert.notEqual(hrefKey("/skill/a%2Fb/"), hrefKey("/skill/a/b/"));
@@ -192,7 +192,7 @@ test("Pagefind result limits apply after dedupe and locale filtering", async () 
 
 const html = (canonical, lang = "en") => `<!doctype html><html lang="${lang}">
   <head><title>Shared name</title>
-  <link rel="canonical" href="https://awesome-copilot.github.com${canonical}">
+  <link rel="canonical" href="https://nam925.github.io/awesome-agent-skills${canonical}">
   <meta name="description" content="Useful &amp; specific context"></head>
   <body data-pagefind-body><header>Shared chrome sentinel</header>
   <main><h1>Shared name</h1><p>Resource content</p></main>

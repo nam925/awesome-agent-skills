@@ -601,7 +601,7 @@ test("approval thank-you is opt-in for missing, empty, and whitespace-only sugge
     assert.equal(nodes.get("approval-comment-suggestion").hidden, false);
     assert.equal(add.disabled, false);
     add.click();
-    assert.equal(comment.value, "Thanks for contributing to Awesome Copilot! We appreciate the time and effort you've put into this contribution.");
+    assert.equal(comment.value, "Thanks for contributing to Awesome Agent Skills! We appreciate the time and effort you've put into this contribution.");
     assert.equal(vm.runInContext("stagedComment(board.items[0])", context), comment.value);
     assert.equal(vm.runInContext("board.items[0].review.suggestedComment", context), suggestedComment);
     assert.equal(document.activeElement, comment);
@@ -905,12 +905,12 @@ test("failed post-reset reloads retain handoff without repeating reset", async (
 
 test("stale approvals remain expected notices while GitHub failures remain eligible", async () => {
   const { approveAndEnableAutoMerge } = await import("../../../../extensions/open-pr-board/lib/github.mjs");
-  await assert.rejects(() => approveAndEnableAutoMerge("github/awesome-copilot", 42),
+  await assert.rejects(() => approveAndEnableAutoMerge("nam925/awesome-agent-skills", 42),
     error => error.handoff === false);
-  await assert.rejects(() => approveAndEnableAutoMerge("github/awesome-copilot", 42, { headRefOid: "old" },
+  await assert.rejects(() => approveAndEnableAutoMerge("nam925/awesome-agent-skills", 42, { headRefOid: "old" },
     async () => JSON.stringify({ state: "open", head: { sha: "new" } })),
   error => error.handoff === false);
-  await assert.rejects(() => approveAndEnableAutoMerge("github/awesome-copilot", 42, { headRefOid: "old" },
+  await assert.rejects(() => approveAndEnableAutoMerge("nam925/awesome-agent-skills", 42, { headRefOid: "old" },
     async () => { throw new Error("Offline"); }),
   error => error.handoff !== false && error.message === "Offline");
 });

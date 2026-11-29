@@ -1,0 +1,22 @@
+[label] Building the Agents: Waves and Autonomy
+[title] Agents gain autonomy based on measured precision, starting where false positives cost least and data is richest
+[body] 02  The Agents
+[body] WAVE A | Weeks 8–20
+[body] Quality · Security · Supply Chain
+[body] Existing signals (tests, SAST, SBOM) make these quickest to calibrate
+[body] GATE  Precision in tolerance on pilot squad for 4 weeks
+[body] WAVE B | Weeks 16–30
+[body] Compliance · Architecture · Change Risk · Change Readiness v1
+[body] Needs the control catalogue, ADR rules and service graph from the harness
+[body] GATE  Tier set by Change Risk on 100% of changes; readiness report in use
+[body] WAVE C | Weeks 26–40
+[body] Operability · Spec & Story · Run agents integration
+[body] Connects to Inception and Operations
+[body] GATE  Second line accepts the pack as the change record
+[body] AUTONOMY LADDER  ·  per agent, per tier
+[body] 1  SHADOW | Runs silently; findings compared with human reviewers
+[body] 2  ADVISORY | Comments on the PR; humans may ignore
+[body] 3  GATING | Blocks per tier policy; human override logged
+[body] 4  TRUSTED | Panel pass auto-merges Tier 3; samples re-reviewed
+[body] PROMOTE when precision is in tolerance, override rate is in band and pack completeness is 100% for a full quarter.  DEMOTE automatically when any one fails.
+[body] All agents: AgentCore Runtime · own identity · pinned model version · named owner · scorecard monthly

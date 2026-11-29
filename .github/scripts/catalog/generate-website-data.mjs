@@ -862,7 +862,7 @@ function buildRepoImageUrl(assetPath, ref) {
     .split("/")
     .map((segment) => encodeURIComponent(segment))
     .join("/");
-  return `https://raw.githubusercontent.com/github/awesome-copilot/${ref}/${encodedAssetPath}`;
+  return `https://raw.githubusercontent.com/nam925/awesome-agent-skills/${ref}/${encodedAssetPath}`;
 }
 
 function extractCanvasMetadataFromSource(source) {
@@ -1233,7 +1233,7 @@ function generateCanvasManifest(gitDates, commitSha) {
     const canvasEntries = canvases.length > 0
       ? canvases
       : [{ id: dir.name, displayName: formatDisplayName(dir.name), description: extensionDescription }];
-    const installUrl = `https://github.com/github/awesome-copilot/tree/main/${relPath.replace(
+    const installUrl = `https://github.com/nam925/awesome-agent-skills/tree/main/${relPath.replace(
       /\\/g,
       "/"
     )}`;

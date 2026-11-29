@@ -41,8 +41,8 @@ import type { SearchItem } from "./searchIndex";
 import styles from "./styles/skills.module.css";
 
 const CONTRIBUTE_URL =
-  "https://github.com/github/awesome-copilot/blob/main/docs/README.skills.md#how-to-contribute";
-const REQUEST_URL = "https://github.com/github/awesome-copilot/issues/new";
+  "https://github.com/nam925/awesome-agent-skills/blob/main/docs/README.skills.md#how-to-contribute";
+const REQUEST_URL = "https://github.com/nam925/awesome-agent-skills/issues/new";
 
 /** A skill record as emitted into public/data/skills.json. */
 export type SkillItem = {
@@ -55,13 +55,13 @@ export type SkillItem = {
 };
 
 const skillSourceUrl = (skill: SkillItem) =>
-  `https://github.com/github/awesome-copilot/tree/main/skills/${skill.id}`;
+  `https://github.com/nam925/awesome-agent-skills/tree/main/skills/${skill.id}`;
 
 const installCommand = (skill: SkillItem) =>
-  `gh skills install github/awesome-copilot ${skill.id}`;
+  `gh skills install nam925/awesome-agent-skills ${skill.id}`;
 
 const downloadUrl = (skill: SkillItem) =>
-  `https://raw.githubusercontent.com/github/awesome-copilot/main/skills/${skill.id}/SKILL.md`;
+  `https://raw.githubusercontent.com/nam925/awesome-agent-skills/main/skills/${skill.id}/SKILL.md`;
 
 type FilterGroupId = "resources" | "files" | "updated";
 

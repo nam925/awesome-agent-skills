@@ -1,0 +1,22 @@
+[label] Decisions Needed and the Next 30 Days
+[title] Seven decisions needed to start; the first month covers agreements, baselines and quick wins
+[body] DECISIONS FOR THE LEADERSHIP TEAM
+[body] Compensate on the direct path, or route through a gateway?
+[body] Fixed-scope harness + co-build agents; start date
+[body] Tier 0 boundary
+[body] Exactly what sits outside agent write access
+[body] Assurance Pack as change record
+[body] Critical path for retiring CAB on Tier 2–3
+[body] Separate model family for assurance agents, and its cost
+[body] Fund central roles
+[body] Context, Evaluation, AgentOps (~5–7 FTE)
+[body] Most tractable, not most important
+[body] NEXT 30 DAYS
+[body] Partner shortlist & SOW; name the programme owner
+[body] Week 1–2
+[body] Threat-model workshop with CISO; draft control objectives
+[body] Baseline DORA metrics incl. change failure by authorship
+[body] Week 2–3
+[body] Quick wins on Kiro: model allowlist, MCP registry, web tools off on Tier 0–1, cloud sessions off
+[body] Policy-as-code repo; first managed-settings to a pilot cohort via MDM
+[body] Pilot squad named; second line walk-through of the Assurance Pack concept

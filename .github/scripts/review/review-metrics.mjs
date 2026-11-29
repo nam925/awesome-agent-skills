@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Weekly review operating metrics (github/awesome-copilot#4184, phase 3).
+// Weekly review operating metrics (nam925/awesome-agent-skills#4184, phase 3).
 //
 // Collects read-only data from the GitHub API, computes review throughput and
 // load metrics, and publishes them to a tracking issue. Labels introduced by

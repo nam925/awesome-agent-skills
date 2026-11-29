@@ -201,13 +201,13 @@ test("publication requires a child, prepared exact diff and explicit boolean con
     await assert.rejects(store.queue(resource.id, "publish", true, "a".repeat(64)), /Publishing requires/);
     const publication = await queue(store, "publish", true, diffHash);
     for (const url of [
-        "javascript:alert(1)", "https://example.com/github/awesome-copilot/pull/123",
-        "https://github.com/other/repo/pull/123", "https://github.com/github/awesome-copilot/pull/123?tab=files",
-        "https://github.com/github/awesome-copilot/pull/0",
+        "javascript:alert(1)", "https://example.com/nam925/awesome-agent-skills/pull/123",
+        "https://github.com/other/repo/pull/123", "https://github.com/nam925/awesome-agent-skills/pull/123?tab=files",
+        "https://github.com/nam925/awesome-agent-skills/pull/0",
     ]) {
         await assert.rejects(store.result({ ...publication, url }), /canonical HTTPS GitHub pull request URL/);
     }
-    await store.result({ ...publication, url: "https://github.com/github/awesome-copilot/pull/123" });
+    await store.result({ ...publication, url: "https://github.com/nam925/awesome-agent-skills/pull/123" });
     assert.match(store.item(resource.id).publication.url, /\/pull\/123$/);
     await assert.rejects(store.queue(resource.id, "publish", true, diffHash), /follow-up work is disabled/);
 });
@@ -1081,7 +1081,7 @@ test("detail rebuild restores focus and preview scroll for file contents and pub
     const item = {
         ...resource, review: { ...review }, childSessionId: "child-1",
         prepared: { summary: "Focused change", diffHash, baseSha },
-        publication: { url: "https://github.com/github/awesome-copilot/pull/1" },
+        publication: { url: "https://github.com/nam925/awesome-agent-skills/pull/1" },
     };
     const { node, document, state, emit } = await rendererFixture([item]);
     assert.equal(node("resources").children[0].children[0].disabled, true);

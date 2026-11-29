@@ -137,8 +137,8 @@ async function createPlugin() {
       description,
       version: "1.0.0",
       keywords,
-      author: { name: "Awesome Copilot Community" },
-      repository: "https://github.com/github/awesome-copilot",
+      author: { name: "Awesome Agent Skills Community" },
+      repository: "https://github.com/nam925/awesome-agent-skills",
       license: "MIT",
       extensions: {
         "com.github.awesome-copilot": {
@@ -170,7 +170,7 @@ _Add your plugin contents here._
 
 ## Source
 
-This plugin is part of [Awesome Copilot](https://github.com/github/awesome-copilot).
+This plugin is part of [Awesome Agent Skills](https://github.com/nam925/awesome-agent-skills).
 
 ## License
 

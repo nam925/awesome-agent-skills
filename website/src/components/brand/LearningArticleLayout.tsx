@@ -46,7 +46,7 @@ import {
 } from "../../lib/site-data";
 
 const CONTRIBUTING_URL =
-  "https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md";
+  "https://github.com/nam925/awesome-agent-skills/blob/main/CONTRIBUTING.md";
 
 /** Copyable, syntax-highlighted code block for learning articles. */
 export function CopyBlock({
@@ -221,7 +221,7 @@ function LearningArticleLayoutBody({
         <nav className={styles.topBarInner} aria-label="Primary">
           <a href={pageHref()} className={styles.subNavTitle}>
             <MarkGithubIcon size={20} />
-            Awesome GitHub Copilot
+            Awesome Agent Skills
           </a>
           <TopNav
             styles={styles}

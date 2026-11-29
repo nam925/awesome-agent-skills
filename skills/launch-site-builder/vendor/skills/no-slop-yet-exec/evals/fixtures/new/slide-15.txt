@@ -1,0 +1,28 @@
+[label] The Change Readiness Agent
+[title] One agent turns seven agents' findings into a single decision-ready view, written for the human who has to decide
+[body] 02  The Agents
+[body] WHAT IT DOES
+[body] Gathers all panel findings, dedupes, flags conflicts between agents
+[body] Is the Assurance Pack complete for this tier? What evidence is missing?
+[body] Recommends, never approves
+[body] Ready · Ready with conditions · Not ready, with reasons
+[body] Writes for the reader
+[body] Engineer, domain owner, change authority and executive views
+[body] Routes by tier
+[body] Sends the decision to the right named human with an SLA
+[body] Learns from overrides
+[body] Logs every override and exception; feeds precision scorecards
+[body] CHANGE READINESS REPORT  PAY-2141  Refund API idempotency keys  ·  Tier 2
+[body] All 9 acceptance criteria traced; 94% changed-line coverage
+[body] 1 low finding (verbose error message); fix suggested
+[body] PCI log-retention evidence pending for new refund event
+[body] No new dependencies
+[body] Conforms to ADR-031 idempotency pattern
+[body] 3 services · ~12% of refund traffic · canary recommended
+[body] Feature flag + rollback path present; runbook updated
+[body] RECOMMENDATION  Ready with 1 condition: attach retention evidence before canary.  Decision: Payments domain owner (H4) · SLA 4h
+[body] ENGINEER | PR comment with fixes
+[body] DOMAIN OWNER | Decision card, by tier
+[body] CHANGE AUTHORITY | Tier 1 packs + exceptions
+[body] LEADERSHIP | Weekly readiness & trends
+[body] Feeds the Technology Health Review (weekly) and Delivery Review (fortnightly) in the operating rhythm.

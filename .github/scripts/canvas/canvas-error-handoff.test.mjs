@@ -49,7 +49,7 @@ async function fixture(t, { send = async () => {}, policy = "script-src 'self'",
         open: async () => ({ title: "Board", url: `http://${hostname}:${server.address().port}/?token=original-secret` }),
         onClose: async () => {},
     });
-    const open = await options.open({ instanceId, input: { repo: "github/awesome-copilot", token: "never-send", number: 42 } });
+    const open = await options.open({ instanceId, input: { repo: "nam925/awesome-agent-skills", token: "never-send", number: 42 } });
     const action = options.actions.find(item => item.name === "record_error_handoff");
     const token = new URLSearchParams(new URL(open.url).hash.slice(1)).get("canvas-error-handoff");
     const post = async (route, body, extraHeaders = {}) => {
@@ -435,7 +435,7 @@ test("post-write plugin receipt failures remain eligible even if the issue disap
         const context = vm.createContext({
             expectedNotice, assertNoPendingFixesRequest() {}, stripCommand: value => value,
             isReadyForApproval: () => true, decisionsInFlight: new Set(),
-            store: { state: { repo: "github/awesome-copilot" }, getItem: () => ({}),
+            store: { state: { repo: "nam925/awesome-agent-skills" }, getItem: () => ({}),
                 recordPendingDecision: receiptFailure, recordPendingFixesRequest: receiptFailure },
             gh: {
                 buildRequestFixesCommand: () => "/request-fixes details",
@@ -779,7 +779,7 @@ test("review and plugin decision guards classify stale state without hiding GitH
             return source.slice(start, source.indexOf("\n}", start) + 2);
         };
         let item;
-        const store = { getItem: () => item, state: { repo: "github/awesome-copilot" } };
+        const store = { getItem: () => item, state: { repo: "nam925/awesome-agent-skills" } };
         const context = vm.createContext({
             expectedNotice, store, requireItem: () => item,
             isReadyForApproval: labels => labels?.includes("ready-for-review"),

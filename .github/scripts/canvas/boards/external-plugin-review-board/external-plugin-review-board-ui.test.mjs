@@ -188,7 +188,7 @@ for (const labels of [["requires-submitter-fixes"], ["awaiting-review"], []]) {
 }
 
 test("toolbar shows zero queueable reviews for nine visible blocked submissions, including while searching", () => {
-    const store = new BoardStore("unused", "github/awesome-copilot");
+    const store = new BoardStore("unused", "nam925/awesome-agent-skills");
     store.state.items = Object.fromEntries(Array.from({ length: 9 }, (_, index) => [
         index + 1, { number: index + 1, labels: ["requires-submitter-fixes"], reviewStatus: "unreviewed" },
     ]));

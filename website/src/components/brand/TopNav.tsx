@@ -11,7 +11,7 @@ import { LanguageSelect } from "./LanguageSelect";
 import { TopNavSearch } from "./TopNavSearch";
 
 const CONTRIBUTING_URL =
-  "https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md";
+  "https://github.com/nam925/awesome-agent-skills/blob/main/CONTRIBUTING.md";
 
 type NavLink = {
   label: string;

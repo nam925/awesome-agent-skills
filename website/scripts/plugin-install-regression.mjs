@@ -20,7 +20,7 @@ try {
     assert.ok(await links.count() > 0, `${route}: visible VS Code actions`);
     for (const link of await links.all()) {
       const url = new URL(await link.getAttribute("href"));
-      assert.equal(url.searchParams.get("source"), "github/awesome-copilot");
+      assert.equal(url.searchParams.get("source"), "nam925/awesome-agent-skills");
       assert.ok(url.searchParams.get("plugin"));
       assert.match(await link.getAttribute("aria-label"), /^Install in VS Code: .+$/);
       assert.equal(await link.evaluate((element) => element.parentElement.closest("a, button")), null,

@@ -10,7 +10,7 @@ import contributorsStyles from "./styles/contributorsPage.module.css";
 import styles from "./styles/styles.module.css";
 
 const CONTRIBUTING_URL =
-  "https://github.com/github/awesome-copilot/blob/main/CONTRIBUTING.md";
+  "https://github.com/nam925/awesome-agent-skills/blob/main/CONTRIBUTING.md";
 
 /** A contributor as recorded in the repository's `.all-contributorsrc`. */
 export type Contributor = {
@@ -71,7 +71,7 @@ export function ContributorsPage({
             className={contributorsStyles.heroText}
           >
             Thank you to the {total.toLocaleString()} people who have shared
-            ideas, examples, and improvements with Awesome Copilot.
+            ideas, examples, and improvements with Awesome Agent Skills.
           </Text>
           <Button as="a" href={CONTRIBUTING_URL} variant="primary">
             Become a contributor
