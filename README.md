@@ -2,7 +2,7 @@
 
 Skills, agents and tools by [Namah Anand (@nam925)](https://github.com/nam925) for Claude Code and GitHub Copilot. Each one is built and tested end to end before it lands here.
 
-**Website:** https://nam925.github.io/awesome-agent-skills/
+**Website:** https://nam925.github.io/awesome-agent-skills/ (first version, before the redesign: https://nam925.github.io/awesome-agent-skills/v1/)
 
 ## What's in this repo
 
