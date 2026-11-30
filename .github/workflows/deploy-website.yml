@@ -53,6 +53,19 @@ jobs:
         run: npm run build
         working-directory: ./website
 
+      # Publish the first version of this site (before the redesign) at /v1/
+      # so the two designs can be compared side by side.
+      - name: Build first version at /v1/
+        run: |
+          git worktree add "$RUNNER_TEMP/v1" 8c646bb9
+          cd "$RUNNER_TEMP/v1"
+          sed -i 's#base: "/awesome-agent-skills/"#base: "/awesome-agent-skills/v1/"#' website/astro.config.mjs
+          cp -r "$GITHUB_WORKSPACE/node_modules" ./node_modules
+          cp -r "$GITHUB_WORKSPACE/website/node_modules" ./website/node_modules
+          npm run website:data
+          npm run build --prefix website
+          cp -r website/dist "$GITHUB_WORKSPACE/website/dist/v1"
+
       - name: Setup Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
 
