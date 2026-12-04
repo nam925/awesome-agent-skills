@@ -35,12 +35,42 @@ Follow these steps in order. Do not skip step 1.
    * What are they trying to do?
    * What should they be able to do or understand after reading? Choose one or two tasks or concepts. Move everything else lower, to another article, or out.
    * Which content type fits? See "Map your doc to a GitHub content type".
-2. **Collect the facts.** Get the exact UI labels, commands, flags, file paths, config keys, versions, limits, roles and error messages. Never invent a command, flag, path, label, version, limit or default. GitHub's first fundamental is accuracy. If the source describes an action in words but gives no command, write it in words; do not turn it into a command. If a fact is missing, ask for it. If you cannot ask, leave the gap out of the reader-facing text when the doc still works without it, and list it under "Open items". Put a `TODO: confirm …` marker in the doc only where a required step cannot be written without the missing fact.
+2. **Collect the facts.** List every fact in the source: UI labels, commands, flags, file paths, config keys, URLs, versions, numbers, limits, roles, error messages and steps. Follow the source-only rule below.
 3. **Draft from the template** for that content type. Read `references/content-model.md`, then the matching section of `references/content-types.md`.
 4. **Apply the style rules** in `references/style-rules.md`.
 5. **Cut** using the anti-slop rules.
-6. **Run the checks.** If Node.js is available, save the draft and run `node scripts/check.mjs DRAFT.md`. Fix every finding, or say why it is a false positive. Then run the self-check at the end of this file and fix every failure.
-7. **Return the doc**, then a short "Open items" list of every `TODO` and assumption.
+6. **Run the checks.** If Node.js is available, save the draft and run `node scripts/check.mjs DRAFT.md` for style, and, when you converted a source file, `node scripts/facts.mjs SOURCE.md DRAFT.md` for facts. Fix every invented fact. Restore every dropped fact, or list it in "Open items" with the reason you cut it. Fix every finding, or say why it is a false positive. Then run the self-check at the end of this file and fix every failure.
+7. **Return the doc**, then a short "Open items" list outside the doc: every gap, every conflict in the source, and every fact you cut.
+
+## Source-only rule
+
+This rule overrides every template and every other rule in this skill. GitHub's first fundamental is accuracy.
+
+* **Converting or rewriting a doc:** the source doc is the only source of facts. Change structure, order, headings, wording, voice and formatting. Do not change what the doc says.
+* **Writing a new doc:** the facts the user gave you are the only source of facts.
+* Never add a command, flag, path, URL, link, version, number, limit, default, UI label, error message, step, prerequisite, permission, product name or claim that is not in the source. This holds even when you are sure it is true and even when a template has a slot for it.
+* Do not turn a prose instruction into a command. If the source says "copy the folder", write "Copy the folder".
+* Keep every fact in the source: every command, option, value, warning and step. Move it, merge it, or reword it, but do not delete it. Delete only repetition, filler and opinion.
+* Keep words that limit or qualify a fact exactly: "only", "always", "never", "must", "every", "except", "at least", "at most", "typically", "about". "Only owners can…" must not become "Owners can…".
+* Keep every fallback and alternative the source gives, such as "if you are not an owner, ask one".
+* Do not expand a location such as "Security > Sessions" or "People > Invite" into click-by-click steps the source does not describe. Write "Go to **Security** > **Sessions**", or keep the location as written.
+* Do not add definitions or explanations of fields, keys, placeholders or terms that the source does not give.
+* Do not "fix" a fact. Keep a wrong-looking version number or contradictory step as written, and flag it.
+* If a template slot has no fact in the source, leave the slot out. Do not write a placeholder sentence and do not insert `TODO` markers in the doc.
+* Report gaps, conflicts and anything you cut under "Open items" after the doc, for the user to decide.
+
+## Converting an existing doc
+
+Use these steps in addition to the workflow when the user gives you a doc to convert or rewrite.
+
+1. Choose the content type, or the combination of types, from the map below. Use one H1, then H2 sections. Fix skipped or repeated heading levels.
+2. Move requirements, roles and permissions into a permissions statement and a "Prerequisites" section directly before the first procedure.
+3. Turn every task into a numbered procedure. Each step has one action: split "cd into the folder and run `make bootstrap`" into two steps. In a README, installation and first use are procedures too.
+4. Put reference material, such as options tables, config keys and limits, after the procedures it supports.
+5. Keep a concept paragraph only if the source has one, in an "About X" section before the procedure.
+6. Replace first person ("we", "our team") with "you" or the team's name. Replace "click here" link text with the target's title from the source.
+7. Remove emoji, hype, filler, rhetorical questions and "Conclusion" sections. Do not use bold for list-item labels; bold only UI elements.
+8. Run `scripts/facts.mjs` and `scripts/check.mjs`, then compare the draft with the source sentence by sentence for meaning changes the scripts cannot see.
 
 ## Files in this skill
 
@@ -49,7 +79,8 @@ Follow these steps in order. Do not skip step 1.
 | `references/content-model.md` | Before any draft: content order, titles, intros, permissions, prerequisites, next steps, further reading. |
 | `references/content-types.md` | Choosing and filling a template. Read only the section for your content type. |
 | `references/style-rules.md` | Before any draft: voice, word choice, terms, formatting, procedures, UI, code, images, SEO. |
-| `scripts/check.mjs` | After drafting: finds the rule breaks a script can see. It cannot judge accuracy or level of detail. |
+| `scripts/check.mjs` | After drafting: finds the style breaks a script can see. It cannot judge accuracy or level of detail. |
+| `scripts/facts.mjs` | After converting a doc: lists facts in the draft that are not in the source (invented) and facts in the source that are not in the draft (dropped). |
 
 ## Map your doc to a GitHub content type
 
@@ -121,8 +152,10 @@ Run this checklist before returning any doc. Fix every "no".
 - [ ] The intro is one sentence, uses the reader's search words, and has no permissions.
 
 **Accuracy**
-- [ ] Every command, flag, path, label, version and limit came from the user or a source. No prose instruction was turned into a command the source does not give.
-- [ ] The doc has no `TODO` a reader would trip over; every gap is in "Open items".
+- [ ] Every command, flag, path, URL, label, version, number, step and claim is in the source. Nothing was added, even if true.
+- [ ] Every fact in the source is still in the doc, or is listed in "Open items" with the reason.
+- [ ] Limiting words (only, always, never, must, except) and fallbacks from the source are kept. No location was expanded into click steps the source does not give.
+- [ ] The doc has no `TODO` markers or placeholder sentences; every gap is in "Open items".
 - [ ] UI text and error messages are reproduced exactly.
 
 **Level of detail**
@@ -158,4 +191,4 @@ Run this checklist before returning any doc. Fix every "no".
 **Links**
 - [ ] Every link is needed, is introduced with "See" or "For more information, see", and appears once.
 
-After the checklist, give the user the doc, then a short "Open items" list of every `TODO` and assumption.
+After the checklist, give the user the doc, then a short "Open items" list outside the doc: gaps, conflicts in the source, and anything cut.

@@ -1,56 +1,66 @@
 # Results
 
-Run on 2026-12-04. Four cases in `cases.json`, each built on a real document.
+Run on 2026-12-04. The skill's job here is conversion: take an existing doc that is not in GitHub style and convert it, keeping every fact and adding none.
 
-| Case | Doc type | Input |
+## Test docs
+
+| Case | Type | Source |
 |---|---|---|
-| `howto-install` | How-to, written from facts | This repository's `README.md` |
-| `admin-deploy` | Admin guide, written from facts | `CONTRIBUTING.md` and `.github/workflows/deploy-website.yml` |
-| `troubleshoot-validate` | Troubleshooting, written from code | `validate-skills.mjs` and the limits in `constants.mjs` |
-| `readme-rewrite` | README rewrite | The `cross-spawn` npm package README (MIT) |
+| `howto-sso` | How-to | Dummy doc written for this test: rambling, bullets for steps, modal verbs, hype, emoji, concept text inside steps |
+| `admin-backup` | Admin guide | Dummy doc: passive voice, vague steps, commands buried in prose |
+| `wiki-onboarding` | Wiki page | Dummy doc: broken heading levels, several H1s, casual tone, "click here" links |
+| `readme-tidyup` | README | Dummy doc: AI-slop README with hype, emoji headings, a "Why X?" section |
+| `readme-on-finished` | README | Real README by other authors: the `on-finished` npm package (MIT) |
 
 ## Method
 
-1. `run.sh` starts a fresh, headless Claude Code session for each case and arm, in an empty folder that holds only the inputs. Hooks are off in both arms.
-   * **skill**: the skill is installed in the folder's `.claude/skills/`, and the prompt starts with "Use the github-style-tech-writer skill."
-   * **base**: the same prompt, with all skills turned off.
-2. `score.sh` gives each case to another fresh session. It sees the task, the inputs and the two outputs as "version A" and "version B", in random order. `scores/ROUND/mapping.json` holds the key, which the scorer never saw.
-3. The scorer rates each version on GitHub style (1 to 5) and on fit of detail and abstraction (1 to 5). It also counts AI-writing tells, facts that are not in the inputs, and needed facts that are missing. Then it picks a winner.
-4. Round 1 found two faults in the skill. They were fixed, and only the skill arm was run again for round 2, against the same base outputs.
+1. `run.sh` converts each `fixtures/CASE/input/source.md` in two fresh, headless Claude Code sessions with the same prompt: "Convert source.md into GitHub Docs style. It is a TYPE. Keep every fact in it and add none."
+   * **skill**: the skill is installed and named in the prompt.
+   * **base**: no skills.
+2. `scripts/facts.mjs` compares each output with the source and lists hard facts (URLs, code, flags, paths, numbers) that were invented or dropped.
+3. `scripts/check.mjs` counts style breaks a script can see.
+4. `score.sh` gives a fresh session the original and the two outputs as "version A" and "version B" in random order. It scores all three for GitHub style (1 to 5), lists every invented and dropped fact, and picks a winner. `scores/ROUND/mapping.json` is the key it never saw.
+5. Round 1 showed three faults in the skill. They were fixed, the skill arm was run again, and round 2 was scored against the same base outputs.
 
-Outputs: `fixtures/CASE/base.md`, `fixtures/CASE/skill-r1.md` (round 1) and `fixtures/CASE/skill.md` (round 2, the version in this pull request).
+Files: `fixtures/CASE/input/source.md` (before), `skill.md` (after, round 2), `skill-r1.md` (round 1), `base.md` (no skill).
 
 ## Scores
 
-Each cell: GitHub style / detail fit / tells / invented facts / facts lost. Higher is better for the first two, lower for the rest.
+GitHub style 1 to 5. Facts: invented / dropped, as judged by the scorer.
 
-| Round | Case | Skill | Base | Winner |
-|---|---|---|---|---|
-| 1 | howto-install | 3 / 3 / 1 / 1 / 0 | 4 / 4 / 1 / 0 / 0 | Base |
-| 1 | admin-deploy | 3 / 3 / 3 / 2 / 1 | 4 / 4 / 1 / 2 / 0 | Base |
-| 1 | troubleshoot-validate | 4 / 4 / 1 / 1 / 1 | 4 / 3 / 2 / 1 / 1 | Skill |
-| 1 | readme-rewrite | 4 / 4 / 0 / 1 / 0 | 3 / 4 / 2 / 0 / 0 | Skill |
-| 2 | howto-install | 4 / 3 / 2 / 1 / 0 | 4 / 4 / 1 / 0 / 0 | Base |
-| 2 | admin-deploy | 4 / 4 / 1 / 1 / 1 | 3 / 3 / 2 / 3 / 0 | Skill |
-| 2 | troubleshoot-validate | 4 / 4 / 1 / 1 / 1 | 4 / 3 / 2 / 2 / 2 | Skill |
-| 2 | readme-rewrite | 5 / 4 / 0 / 1 / 1 | 3 / 5 / 2 / 0 / 0 | Skill |
+| Round | Case | Original | Skill | Base | Skill facts | Base facts | Winner |
+|---|---|---|---|---|---|---|---|
+| 1 | howto-sso | 1 | 3 | 4 | 4 / 3 | 0 / 2 | Base |
+| 1 | admin-backup | 2 | 4 | 4 | 1 / 0 | 1 / 0 | Skill |
+| 1 | wiki-onboarding | 1 | 3 | 4 | 0 / 0 | 1 / 0 | Base |
+| 1 | readme-tidyup | 1 | 4 | 4 | 0 / 0 | 0 / 0 | Skill |
+| 1 | readme-on-finished | 2 | 4 | 4 | 1 / 0 | 0 / 0 | Base |
+| 2 | howto-sso | 1 | 4 | 4 | 0 / 2 | 0 / 4 | Skill |
+| 2 | admin-backup | 1 | 3 | 4 | 1 / 0 | 1 / 0 | Base |
+| 2 | wiki-onboarding | 1 | 3 | 4 | 0 / 0 | 0 / 0 | Base |
+| 2 | readme-tidyup | 1 | 4 | 4 | 2 / 1 | 1 / 0 | Base |
+| 2 | readme-on-finished | 2 | 4 | 4 | 2 / 0 | 0 / 0 | Base |
 
-`scripts/check.mjs` found 0 issues in each of the four round 2 skill outputs, and 1 to 3 issues in each base output (`e.g.`, em dashes, code blocks with no language, `<program>`-style placeholders).
+`facts.mjs` found 0 invented and 0 dropped hard facts in every round 2 skill output. Most facts the scorer lists are soft: a one-word label such as "command-line tool", a summary sentence, or a dropped opinion such as "highly configurable".
 
-## Fixes made after round 1
+`check.mjs` findings, original then skill: how-to 15 to 1, admin 2 to 0, wiki 8 to 0, README 24 to 0, real README 1 to 0. The base outputs scored about the same: 1, 2, 0, 0, 0.
 
-| Fault the scorer found | Cause in the skill | Fix |
-|---|---|---|
-| Admin guide used numbered H2 headers and an "Understand…" section | The admin template numbered its H2 headers | The template now uses unnumbered gerund headers and "About the effects of…". It also says to describe what a system does in the effects section, not as reader steps. |
-| How-to left two `TODO` notes in the reader's text and turned "copy the folder" into a `cp -r` command | The workflow told the writer to insert `TODO` markers for any gap | Gaps now go in "Open items". A `TODO` stays in the doc only where a required step cannot be written. A prose instruction must not become a command the source does not give. |
+## Faults fixed after round 1
+
+| Fault | Fix in `SKILL.md` |
+|---|---|
+| "Only owners can" became "Owners can"; a fallback ("ask an owner") was dropped | Keep limiting words and fallbacks exactly |
+| "Security > Sessions" was expanded into click steps the source never gave | Do not expand a location into steps |
+| Two actions in one step; reference sections before prerequisites | New "Converting an existing doc" steps |
 
 ## Verdict
 
-Pass, with limits. In round 2 the skill won 3 of 4 cases. It scored higher on GitHub style in 2 cases and tied in 2. It had fewer or equal AI-writing tells in 3 of 4 cases. It still loses the short how-to: the base output was tighter, and the skill added a repository URL that was not in the input.
+Against the original, the skill works: every doc went from 1 or 2 to 3 or 4 for GitHub style, with no invented or dropped hard facts.
+
+Against plain Claude given the same clear prompt, the skill shows no gain. It won 2 of 5 in round 1 and 1 of 5 in round 2. Base and skill outputs score within one point of each other on every case. The same base outputs won in one round and lost in the next, so run-to-run noise is larger than any difference between the arms.
 
 ## Limits
 
-* One run for each case and round, and one scorer. Treat this as a signal, not proof.
-* All sessions ran on the same model family as the skill's author.
-* Both arms invent or lose about one fact a case. The skill does not stop this, so check commands and paths before you publish.
-* Short docs gain least: for a three-step how-to, the plain model is already close to GitHub style.
+* One run for each case and arm per round, one scorer, and the same model family throughout.
+* The base arm got a careful prompt ("keep every fact, add none, GitHub Docs style"). A vaguer prompt was not tested.
+* Only one model was tested. The skill may matter more on a smaller model.

@@ -1,10 +1,7 @@
 [
-  {"id":"howto-install","type":"how-to","input":["repo-README.md"],
-   "prompt":"Write a how-to guide for installing a skill from the nam925/awesome-agent-skills repository, using only the facts in repo-README.md. The audience is developers who use Claude Code or the GitHub CLI. Save it as out.md."},
-  {"id":"admin-deploy","type":"admin guide","input":["CONTRIBUTING.md","deploy-website.yml"],
-   "prompt":"Write an administrator guide for the repository maintainer: how to publish a new skill to the repository and how the website deploys. Use only the facts in CONTRIBUTING.md and deploy-website.yml. Save it as out.md."},
-  {"id":"troubleshoot-validate","type":"troubleshooting","input":["validate-skills.mjs","constants-excerpt.mjs"],
-   "prompt":"Write a troubleshooting article for contributors whose `npm run skill:validate` run fails. Cover each error the script can print. Use only the facts in validate-skills.mjs and constants-excerpt.mjs. Save it as out.md."},
-  {"id":"readme-rewrite","type":"README rewrite","input":["README.md"],
-   "prompt":"Rewrite README.md (the cross-spawn package README) so it is clearer and tighter. Keep every fact, option and code example. Save it as out.md."}
+  {"id":"howto-sso","type":"How-to","origin":"Dummy doc written for this test: rambling, bullets for steps, modal verbs, slop words, emoji, concept text inside steps."},
+  {"id":"admin-backup","type":"Admin guide","origin":"Dummy doc written for this test: passive voice, vague steps, commands buried in prose, warnings in a loose list."},
+  {"id":"wiki-onboarding","type":"Wiki page","origin":"Dummy doc written for this test: broken heading levels, several H1s, casual tone, \"click here\" links, mixed content types."},
+  {"id":"readme-tidyup","type":"README","origin":"Dummy doc written for this test: AI-slop README with hype, emoji headings, \"Why X?\" section, code blocks with no language."},
+  {"id":"readme-on-finished","type":"README","origin":"Real README by other authors: the on-finished npm package (MIT, jshttp). Not written to GitHub Docs style."}
 ]

@@ -21,6 +21,7 @@ Files:
 | `references/content-types.md` | A template for each content type. |
 | `references/style-rules.md` | Voice, word choice, terms, formatting, procedures, code, images, SEO. |
 | `scripts/check.mjs` | Lints a Markdown draft for the rule breaks a script can see: `node scripts/check.mjs DRAFT.md`. |
-| `evals/` | Test cases, inputs, outputs with and without the skill, blind scores. See `evals/RESULTS.md`. |
+| `scripts/facts.mjs` | Lists hard facts a converted doc invented or dropped: `node scripts/facts.mjs SOURCE.md DRAFT.md`. |
+| `evals/` | Five non-GitHub-style docs converted with and without the skill, blind scores and fact checks. See `evals/RESULTS.md`. |
 
 Sources and licences: see `SOURCES.md`.
