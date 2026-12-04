@@ -7,7 +7,7 @@
 | [Rewriting Digital Content for Brevity](https://www.nngroup.com/articles/rewriting-content-brevity/), Nielsen Norman Group | Ideas for the optional brevity pass, paraphrased. Linked from GitHub's best-practices article. | Paraphrased, no text copied |
 | Microsoft Style Guide | Referenced only, as GitHub's fallback for questions its guide does not cover | Not copied |
 
-`scripts/check.mjs`, `scripts/facts.mjs` and `evals/` are own work by @nam925. Eval inputs are four dummy docs written for the test, plus the `on-finished` README (MIT, © jshttp contributors).
+`scripts/check.mjs`, `scripts/facts.mjs` and `evals/` are own work by @nam925. Eval inputs are four dummy docs written for the test, plus the `on-finished` README (MIT, © Jonathan Ong and Douglas Christopher Wilson).
 
 The anti-slop table, the workflow, the doc-type mapping and the templates for admin guides, wiki pages and READMEs are own work by @nam925, built on the GitHub rules above.
 
