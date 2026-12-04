@@ -1,0 +1,18 @@
+{
+ "howto-install": {
+  "A": "skill",
+  "B": "base"
+ },
+ "admin-deploy": {
+  "A": "base",
+  "B": "skill"
+ },
+ "troubleshoot-validate": {
+  "A": "skill",
+  "B": "base"
+ },
+ "readme-rewrite": {
+  "A": "base",
+  "B": "skill"
+ }
+}

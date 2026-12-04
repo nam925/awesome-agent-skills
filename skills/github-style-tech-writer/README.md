@@ -12,4 +12,15 @@ What it adds on top of the style rules:
 * An optional brevity pass for rewrites, based on Nielsen Norman Group's guidance. It is labelled as not from GitHub.
 * A self-check that runs before any doc is returned.
 
+Files:
+
+| Path | What |
+|---|---|
+| `SKILL.md` | Workflow, doc-type map, anti-slop table, brevity pass, self-check. |
+| `references/content-model.md` | Content order and the rules for titles, intros, permissions, prerequisites and links. |
+| `references/content-types.md` | A template for each content type. |
+| `references/style-rules.md` | Voice, word choice, terms, formatting, procedures, code, images, SEO. |
+| `scripts/check.mjs` | Lints a Markdown draft for the rule breaks a script can see: `node scripts/check.mjs DRAFT.md`. |
+| `evals/` | Test cases, inputs, outputs with and without the skill, blind scores. See `evals/RESULTS.md`. |
+
 Sources and licences: see `SOURCES.md`.
