@@ -1,0 +1,7 @@
+[
+  {"id":"howto-sso","type":"How-to","origin":"Dummy doc written for this test: rambling, bullets for steps, modal verbs, slop words, emoji, concept text inside steps."},
+  {"id":"admin-backup","type":"Admin guide","origin":"Dummy doc written for this test: passive voice, vague steps, commands buried in prose, warnings in a loose list."},
+  {"id":"wiki-onboarding","type":"Wiki page","origin":"Dummy doc written for this test: broken heading levels, several H1s, casual tone, \"click here\" links, mixed content types."},
+  {"id":"readme-tidyup","type":"README","origin":"Dummy doc written for this test: AI-slop README with hype, emoji headings, \"Why X?\" section, code blocks with no language."},
+  {"id":"readme-on-finished","type":"README","origin":"Real README by other authors: the on-finished npm package (MIT, jshttp). Not written to GitHub Docs style."}
+]
