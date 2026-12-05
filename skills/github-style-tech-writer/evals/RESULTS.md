@@ -53,14 +53,28 @@ GitHub style 1 to 5. Facts: invented / dropped, as judged by the scorer.
 | "Security > Sessions" was expanded into click steps the source never gave | Do not expand a location into steps |
 | Two actions in one step; reference sections before prerequisites | New "Converting an existing doc" steps |
 
+## Sonnet with a quick prompt (3 runs)
+
+The test above used the strongest model and a careful prompt. Real use is often a quick prompt, so the same five docs were run three more times on Sonnet with this prompt: "Rewrite source.md in GitHub docs style. Save it as out.md." Run with `MODEL=sonnet PROMPT="..." evals/run.sh ROUND`. Outputs are in `fixtures/CASE/sonnet-quick/`, scores in `scores/sonnet-quick-runN/`.
+
+| | With skill | Without skill |
+|---|---|---|
+| Blind winner | 13 of 15 | 2 of 15 |
+| Facts invented (reviewer) | 8 | 58 |
+| Facts dropped or changed (reviewer) | 11 | 26 |
+| Hard facts invented or dropped (`facts.mjs`) | 0 | 10 |
+| Average GitHub style score (original: 1.2) | 3.9 | 3.5 |
+
+Per run, the skill won 4 of 5, 5 of 5 and 4 of 5.
+
 ## Verdict
 
-Against the original, the skill works: every doc went from 1 or 2 to 3 or 4 for GitHub style, with no invented or dropped hard facts.
-
-Against plain Claude given the same clear prompt, the skill shows no gain. It won 2 of 5 in round 1 and 1 of 5 in round 2. Base and skill outputs score within one point of each other on every case. The same base outputs won in one round and lost in the next, so run-to-run noise is larger than any difference between the arms.
+* **Quick prompt, Sonnet:** the skill clearly helps. It won 13 of 15, and it cut invented facts by about seven times and dropped facts by more than half. `facts.mjs` found no invented or dropped hard facts in any skill output.
+* **Careful prompt, strongest model:** no measurable gain. Plain Claude converts as well when it is told exactly what to do.
+* **Against the original:** both setups lift every doc from about 1 to about 4 for GitHub style.
 
 ## Limits
 
 * One run for each case and arm per round, one scorer, and the same model family throughout.
-* The base arm got a careful prompt ("keep every fact, add none, GitHub Docs style"). A vaguer prompt was not tested.
-* Only one model was tested. The skill may matter more on a smaller model.
+* Five docs. The Sonnet setup was run 3 times; the careful-prompt setup once per round.
+* Soft facts in the reviewer counts include small additions such as a one-word label; read the notes in `scores/` for each.

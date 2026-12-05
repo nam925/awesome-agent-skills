@@ -1,0 +1,22 @@
+{
+ "howto-sso": {
+  "A": "skill",
+  "B": "base"
+ },
+ "admin-backup": {
+  "A": "skill",
+  "B": "base"
+ },
+ "wiki-onboarding": {
+  "A": "skill",
+  "B": "base"
+ },
+ "readme-tidyup": {
+  "A": "base",
+  "B": "skill"
+ },
+ "readme-on-finished": {
+  "A": "base",
+  "B": "skill"
+ }
+}
