@@ -1,6 +1,6 @@
 # Repository management docs
 
-Read this when the doc is a file that manages a repository. That covers contributing guidelines, issue and pull request templates, support, security, code of conduct, accessibility, code owners, the wiki sidebar and footer, and instructions for AI agents. These files follow the same style rules as any other doc. This file adds where each one goes, what GitHub does with it, and the shape GitHub's own `github/docs` repository uses.
+Read this when the doc is a file that manages a repository. That covers contributing guidelines, issue and pull request templates, support, security, code of conduct, accessibility, code owners, and the wiki sidebar and footer. It also covers `AGENTS.md` and other AI agent instructions, and the files in a collection of agents, instructions and skills. These files follow the same style rules as any other doc. This file adds where each one goes, what GitHub does with it, and the shape GitHub's own `github/docs` repository uses.
 
 The source-only rule still applies. Do not add a command, label, team, URL, email address, response time or policy that the user did not give you. A template slot with no fact stays out.
 
@@ -184,6 +184,69 @@ Write instruction files this way:
 * Keep repository-wide instructions to about two pages, and not specific to one task.
 * Put narrow or detailed guidance in an agent file instead. `github/docs` allows up to 30,000 characters for each agent.
 
+## AGENTS.md
+
+`github/awesome-copilot` orders its `AGENTS.md` like this. Use the sections the repository has facts for:
+
+````markdown
+# AGENTS.md
+
+## Project overview
+
+WHAT THE REPOSITORY IS, AND THE KINDS OF CONTENT IT HOLDS.
+
+## Repository structure
+
+```text
+FOLDER/   # WHAT IS IN IT
+```
+
+## Setup commands
+
+```bash
+# WHAT THE COMMAND DOES
+COMMAND FROM THE REPOSITORY
+```
+
+## Development workflow
+
+RULES FOR EACH FILE TYPE: REQUIRED FRONTMATTER FIELDS, NAMING, WHERE IT GOES.
+
+## Testing instructions
+
+VALIDATION AND BUILD COMMANDS TO RUN BEFORE COMMITTING.
+
+## Code style guidelines
+
+## Pull request guidelines
+
+TARGET BRANCH, REQUIRED CHECKS, PRE-COMMIT CHECKLIST.
+````
+
+## Collections of agents, instructions and skills
+
+`github/awesome-copilot`, and collections that copy its format, have rules for each file type. When you write or convert a doc in such a repository, keep these rules exactly.
+
+| File | Required | Naming |
+| --- | --- | --- |
+| `agents/NAME.agent.md` | `description`. `tools` recommended, `model` strongly recommended, `name` is a human-readable name. | Lowercase with hyphens |
+| `instructions/NAME.instructions.md` | `description` (not empty) and `applyTo`, such as `'**.js, **.ts'`. | Lowercase with hyphens |
+| `skills/NAME/SKILL.md` | `name` (matches the folder, lowercase with hyphens, at most 64 characters) and `description` (10 to 1024 characters). Follows the Agent Skills specification. Reference every bundled asset from `SKILL.md`; keep each under 5 MB. | Folder lowercase with hyphens |
+| `hooks/NAME/README.md` | `name` and `description`, plus a `hooks.json` file. | Folder lowercase with hyphens |
+| `workflows/NAME.md` | `name`, `description`, and agentic workflow fields (`on`, `permissions`, `safe-outputs`). Only `.md` files. | Lowercase with hyphens |
+| `plugins/NAME/plugin.json` | `$schema`, `name` (matches the folder), `description`, `version`. | Folder lowercase with hyphens |
+
+Its pull request template has a checklist, then "Description", "Type of Contribution" and "Additional Notes" sections, separated by horizontal rules. The checklist asks that the contributor:
+
+* Read the contributing guidelines.
+* Put the file in the correct directory, with the required naming convention.
+* Followed the example format.
+* Tested the contribution with GitHub Copilot.
+* Ran the build and checked that `README.md` is up to date.
+* Targeted the `main` branch.
+
+Its reviewers also ask for knowledge uplift: content that changes what the model does. Examples are facts a model is unlikely to know, constraints that override defaults, and bundled scripts, templates or data. Generic best practices, persona framing and long prose that a one-line request would replace do not count. A skill's pull request should say how it was tested.
+
 ## Source
 
-From GitHub Docs, `content/communities/` (healthy contributions, issue and pull request templates, wikis) and `content/copilot/` (custom instructions), and from the `github/docs` repository's own `.github/CONTRIBUTING.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/`, `.github/CODEOWNERS` and `.github/instructions/instruction-architecture.instructions.md`.
+From GitHub Docs, `content/communities/` (healthy contributions, issue and pull request templates, wikis) and `content/copilot/` (custom instructions), and from the `github/docs` repository's own `.github/CONTRIBUTING.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/`, `.github/CODEOWNERS` and `.github/instructions/instruction-architecture.instructions.md`. From the `github/awesome-copilot` repository: `AGENTS.md`, `CONTRIBUTING.md`, `.github/pull_request_template.md` and `.github/skills/code-review/SKILL.md` (MIT).

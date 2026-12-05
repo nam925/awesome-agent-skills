@@ -198,6 +198,7 @@ After the checklist, give the user the doc, then a short "Open items" list outsi
 
 * GitHub Docs, `github/docs` repository, `content/contributing/style-guide-and-content-model/` (style guide, content model, content types, contents of an article) and `content/contributing/writing-for-github-docs/` (best practices, philosophy, fundamentals, content design principles, writing for translation, SEO, screenshots, code annotations, templates).
 * GitHub Docs, `content/communities/` and `content/copilot/` (custom instructions), and the `github/docs` repository's own `.github` files, for `references/repo-docs.md`.
+* `github/awesome-copilot` repository: `AGENTS.md`, `CONTRIBUTING.md`, pull request template and code-review skill, for the collection rules in `references/repo-docs.md` (MIT).
 * Microsoft Style Guide: GitHub's named fallback for questions its guide does not cover.
 * Nielsen Norman Group, "Rewriting Digital Content for Brevity", which GitHub's best-practices article lists under Further reading: source of the optional brevity pass.
 * Portions adapted from GitHub Docs, © GitHub, Inc., licensed under CC BY 4.0. See `SOURCES.md`.

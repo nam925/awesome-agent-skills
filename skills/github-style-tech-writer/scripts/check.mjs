@@ -12,7 +12,7 @@ import { readFileSync } from "node:fs";
 const PHRASES = [
   ["modal", /\byou (?:may|might|could|should|would) (?:want to |wish to |need to )?/i, "Ambiguous modal verb. State the action, or make the option explicit."],
   ["modal", /\b(?:you may want|consider using|it is recommended)\b/i, "Ambiguous recommendation. State the action."],
-  ["slop", /\b(?:leverag\w*|utiliz\w*|facilitat\w*|empower\w*|unlock\w*|streamlin\w*|delv\w*|seamless\w*|robust|cutting-edge|game-chang\w*|supercharg\w*|effortless\w*)\b/i, "Slop word. Use a plain verb or state the fact."],
+  ["slop", /\b(?:leverag\w*|utili[sz](?:e|es|ed|ing|ation)|facilitat\w*|empower\w*|unlock\w*|streamlin\w*|delv\w*|seamless\w*|robust|cutting-edge|game-chang\w*|supercharg\w*|effortless\w*)\b/i, "Slop word. Use a plain verb or state the fact."],
   ["slop", /\b(?:simply|just|easily|obviously|of course|straightforward)\b/i, "Assumes expertise. Delete."],
   ["slop", /\b(?:it(?:'s| is) (?:worth noting|important to note)|keep in mind|note that|in today's|let's dive|dive in(?:to)?|in conclusion|to sum up|whether you're)\b/i, "Filler phrase. Delete it, or make it an alert if it matters."],
   ["vague", /\b(?:various|several|numerous|a (?:number|variety) of)\b/i, "Vague quantity. Give the number or the list."],
@@ -38,7 +38,7 @@ function check(file) {
 
   let inFence = false;
   let fenceLen = 0;
-  let inFront = lines[0] === "---";
+  let frontMatterOpen = lines[0] === "---";
   let lastLevel = 0;
   let h1Count = 0;
   const headings = new Map();
@@ -46,8 +46,8 @@ function check(file) {
 
   lines.forEach((raw, i) => {
     const n = i + 1;
-    if (inFront) {
-      if (i > 0 && raw === "---") inFront = false;
+    if (frontMatterOpen) {
+      if (i > 0 && raw === "---") frontMatterOpen = false;
       return;
     }
     const fence = raw.match(/^\s*(`{3,}|~{3,})(.*)$/);
