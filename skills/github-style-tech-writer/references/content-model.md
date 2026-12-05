@@ -1,6 +1,6 @@
 # Content model and contents of an article
 
-From GitHub Docs: `content/contributing/style-guide-and-content-model/content-model.md` and `contents-of-a-github-docs-article.md`. Read this before drafting any doc: it sets the order of sections and the rules for titles, intros, permissions statements, prerequisites, next steps and further reading.
+Read this before drafting any doc: it sets the order of sections and the rules for titles, intros, permissions statements, prerequisites, next steps and further reading.
 
 ## Content model
 
@@ -118,3 +118,7 @@ Add when the article is one step in a larger process, or most readers will want 
 * Unordered list. Format:
   * `[Article title](URL)`
   * `[External resource title](URL) in External Resource Name`
+
+## Source
+
+From GitHub Docs, `content/contributing/style-guide-and-content-model/content-model.md` and `contents-of-a-github-docs-article.md`.

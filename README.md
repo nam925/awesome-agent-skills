@@ -24,7 +24,7 @@ Folders without content yet hold a `.gitkeep`. Add files in the same format as t
 
 | Skill | What it does |
 |---|---|
-| [github-style-tech-writer](skills/github-style-tech-writer/) | Writes and rewrites how-to guides, admin guides, wiki pages, READMEs, troubleshooting and release notes in GitHub Docs style: a template for every GitHub content type, a fact-first workflow that never invents commands or labels, an anti-slop table tied to GitHub's rules, and a self-check. |
+| [github-style-tech-writer](skills/github-style-tech-writer/) | Converts or writes how-to guides, admin guides, wiki pages, READMEs, troubleshooting, release notes and repository files (CONTRIBUTING, issue and pull request templates, AI agent instructions) in GitHub Docs style: a template for every GitHub content type, a fact-first workflow that never invents commands or labels, an anti-slop table tied to GitHub's rules, and a self-check. |
 | [launch-site-builder](skills/launch-site-builder/) | Builds a scroll-driven 3D product launch website end to end: interviews you, writes the brief and spec, scaffolds a tested Three.js + GSAP + Lenis + Vite starter offline, builds one persistent 3D world, polishes design and copy, runs quality gates and deploys. Example output: [Tokenometer v3](https://nam925.github.io/tokenometer/v3/). |
 
 ## Install a skill

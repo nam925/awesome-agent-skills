@@ -1,6 +1,6 @@
 # Content types and templates
 
-From GitHub Docs: one article per content type under `content/contributing/style-guide-and-content-model/`, plus the templates in `content/contributing/writing-for-github-docs/templates.md`. Templates for admin guides, wiki pages and READMEs map those doc types onto GitHub content types. Read only the section for the type you are writing.
+Templates for admin guides, wiki pages and READMEs map those doc types onto GitHub content types. Read only the section for the type you are writing.
 
 ## Content types
 
@@ -125,8 +125,6 @@ Optional. Only known pain points.
 ````
 
 ### Administrative guide (how-to or combined article)
-
-Built from GitHub's how-to and combined-type rules, modelled on "Removing a member from your organization".
 
 ````markdown
 # VERB-ING THE ADMIN TASK
@@ -415,3 +413,7 @@ A release note is a few sentences that answer the reader's questions about one c
 | Errata | Which content was wrong? Did it apply to me? What was wrong? When was it corrected? | CONTENT incorrectly indicated that AUDIENCE can SUMMARY. [Updated: YYYY-MM-DD] | Past |
 
 To mark an added or changed note, append "[Updated: YYYY-MM-DD]". To remove a note, add an Errata entry that says which note was removed. Consolidate package updates into one note: "Packages have been updated to the latest security versions."
+
+## Source
+
+From GitHub Docs, one article per content type under `content/contributing/style-guide-and-content-model/`, plus the templates in `content/contributing/writing-for-github-docs/templates.md`.

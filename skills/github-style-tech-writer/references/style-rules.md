@@ -1,6 +1,6 @@
 # Style rules
 
-From GitHub Docs: `content/contributing/style-guide-and-content-model/style-guide.md` and `content/contributing/writing-for-github-docs/` (best practices, writing for translation, SEO, screenshots, code annotations). Apply all of it to every draft.
+Apply all of it to every draft.
 
 ## Writing rules
 
@@ -337,3 +337,7 @@ Every image has alt text.
 
 * Write for one target audience and answer the search intent: the task, question or problem that makes people search.
 * Use the words your audience uses. Make the title and intro complementary and keyword-rich.
+
+## Source
+
+From GitHub Docs, `content/contributing/style-guide-and-content-model/style-guide.md` and `content/contributing/writing-for-github-docs/` (best practices, writing for translation, SEO, screenshots, code annotations).

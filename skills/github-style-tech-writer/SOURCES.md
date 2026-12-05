@@ -4,6 +4,7 @@
 |---|---|---|
 | [`github/docs`](https://github.com/github/docs), `content/contributing/style-guide-and-content-model/` | Style guide, content model, content types, contents of an article. Rules are condensed; short Use/Avoid examples are quoted. | CC BY 4.0 (content in that repository) |
 | [`github/docs`](https://github.com/github/docs), `content/contributing/writing-for-github-docs/` | Best practices, philosophy, fundamentals, content design principles, writing for translation, SEO, screenshots, code annotations, templates | CC BY 4.0 |
+| [`github/docs`](https://github.com/github/docs), `content/communities/`, `content/copilot/` (custom instructions), and the repository's own `.github/` files (`CONTRIBUTING.md`, `PULL_REQUEST_TEMPLATE.md`, `ISSUE_TEMPLATE/`, `CODEOWNERS`, `instructions/instruction-architecture.instructions.md`) | File locations, required keys, section order and rules in `references/repo-docs.md`. Condensed; templates follow the shape of GitHub's files. | CC BY 4.0 (content); repository files under the repository's licences |
 | [Rewriting Digital Content for Brevity](https://www.nngroup.com/articles/rewriting-content-brevity/), Nielsen Norman Group | Ideas for the optional brevity pass, paraphrased. Linked from GitHub's best-practices article. | Paraphrased, no text copied |
 | Microsoft Style Guide | Referenced only, as GitHub's fallback for questions its guide does not cover | Not copied |
 

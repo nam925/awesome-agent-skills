@@ -5,10 +5,7 @@ description: "Write or rewrite how-to guides, admin guides, wiki pages, READMEs,
 
 # GitHub-style technical writer
 
-Write technical documentation exactly the way GitHub Docs does. Every rule in this skill comes from GitHub's public contributor documentation in the `github/docs` repository:
-
-* `content/contributing/style-guide-and-content-model/` (style guide, content model, every content type, contents of an article)
-* `content/contributing/writing-for-github-docs/` (best practices, philosophy, fundamentals, content design principles, writing content to be translated, SEO, screenshots, code annotations, templates)
+Write technical documentation exactly the way GitHub Docs does. Every rule in this skill comes from GitHub's public documentation; see "Sources and credits" at the end.
 
 Where GitHub's guide does not cover a question, GitHub tells writers to use the Microsoft Style Guide. Do the same. Do not use any other style guide.
 
@@ -78,6 +75,7 @@ Use these steps in addition to the workflow when the user gives you a doc to con
 | --- | --- |
 | `references/content-model.md` | Before any draft: content order, titles, intros, permissions, prerequisites, next steps, further reading. |
 | `references/content-types.md` | Choosing and filling a template. Read only the section for your content type. |
+| `references/repo-docs.md` | The doc manages a repository: CONTRIBUTING, issue and pull request templates, SUPPORT, SECURITY, code of conduct, accessibility, CODEOWNERS, wiki sidebar, or AI agent instructions. |
 | `references/style-rules.md` | Before any draft: voice, word choice, terms, formatting, procedures, UI, code, images, SEO. |
 | `scripts/check.mjs` | After drafting: finds the style breaks a script can see. It cannot judge accuracy or level of detail. |
 | `scripts/facts.mjs` | After converting a doc: lists facts in the draft that are not in the source (invented) and facts in the source that are not in the draft (dropped). |
@@ -96,6 +94,9 @@ GitHub has no separate "admin guide", "wiki page" or "README" type. Map them lik
 | README | Get started (an "About" page plus a quickstart) | Follows GitHub's "About the repository README file". |
 | Troubleshooting | Troubleshooting or known issues | Keep it inside the related how-to when possible. |
 | Release notes or changelog | Release notes | Use the formula for each note type. |
+| CONTRIBUTING, SUPPORT, SECURITY, ACCESSIBILITY | How-to or reference, per `references/repo-docs.md` | Follow GitHub's file locations and the `github/docs` section order. |
+| Issue or pull request template, issue form, `config.yml`, CODEOWNERS | Template file, per `references/repo-docs.md` | Instructions go in HTML comments or `description` fields, not in the rendered text. |
+| AI agent instructions (`copilot-instructions.md`, `*.instructions.md`, `AGENTS.md`) | Short imperative rules, per `references/repo-docs.md` | Front-load the most important rules. |
 | Onboarding guide for a product | Get started | A quickstart plus an "About PRODUCT" article, fewer than 5 articles. |
 | Concept or architecture overview | Concept | "About X". |
 | Config options, API fields, CLI flags, roles and permissions | Reference | Lists and tables. |
@@ -131,7 +132,7 @@ AI drafts break GitHub's rules in predictable ways. Each check below enforces a 
 
 ## Optional brevity pass for rewrites (not from GitHub)
 
-This section is not part of GitHub's style guide. It comes from Nielsen Norman Group's "Rewriting Digital Content for Brevity", which GitHub's best-practices article lists under Further reading. Use it when the user asks to tighten an existing doc. Never cut a fact, step, value or warning.
+This section is not part of GitHub's style guide (see "Sources and credits"). Use it when the user asks to tighten an existing doc. Never cut a fact, step, value or warning.
 
 1. **Cut darlings.** Delete sentences the writer likes but the reader does not need, such as opinions and rhetorical lines.
 2. **Remove expletives.** Rewrite sentences that start with "It is…", "There is…" or "There are…". Use: "Involving stakeholders is important." Avoid: "It is important to involve stakeholders."
@@ -192,3 +193,11 @@ Run this checklist before returning any doc. Fix every "no".
 - [ ] Every link is needed, is introduced with "See" or "For more information, see", and appears once.
 
 After the checklist, give the user the doc, then a short "Open items" list outside the doc: gaps, conflicts in the source, and anything cut.
+
+## Sources and credits
+
+* GitHub Docs, `github/docs` repository, `content/contributing/style-guide-and-content-model/` (style guide, content model, content types, contents of an article) and `content/contributing/writing-for-github-docs/` (best practices, philosophy, fundamentals, content design principles, writing for translation, SEO, screenshots, code annotations, templates).
+* GitHub Docs, `content/communities/` and `content/copilot/` (custom instructions), and the `github/docs` repository's own `.github` files, for `references/repo-docs.md`.
+* Microsoft Style Guide: GitHub's named fallback for questions its guide does not cover.
+* Nielsen Norman Group, "Rewriting Digital Content for Brevity", which GitHub's best-practices article lists under Further reading: source of the optional brevity pass.
+* Portions adapted from GitHub Docs, © GitHub, Inc., licensed under CC BY 4.0. See `SOURCES.md`.
