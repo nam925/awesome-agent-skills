@@ -1,1 +1,23 @@
+# Ownership model, adapted from github/awesome-copilot.
+#
+# - The last matching rule wins.
+# - Patterns use gitignore syntax.
+# - This repository has one maintainer, so every path has the same owner.
+#   When reviewers join, give each content folder its own owner here.
+
+# Default owner for everything
 * @nam925
+
+# Content
+/agents/ @nam925
+/instructions/ @nam925
+/skills/ @nam925
+/hooks/ @nam925
+/workflows/ @nam925
+/plugins/ @nam925
+/extensions/ @nam925
+
+# Review policy and automation: changes here change how pull requests are checked
+/.github/ @nam925
+/AGENTS.md @nam925
+/CODEOWNERS @nam925

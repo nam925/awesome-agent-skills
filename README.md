@@ -62,6 +62,28 @@ npm ci --prefix website
 npm run website:build   # indexes + data + Astro build into website/dist
 ```
 
+## Contributors ✨
+
+Thanks goes to these wonderful people ([emoji key](./CONTRIBUTING.md#contributor-recognition)):
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<table>
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/nam925"><img src="https://avatars.githubusercontent.com/u/265483105?v=4" width="100px;" alt=""/><br /><sub><b>Namah Anand</b></sub></a></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+
+<!-- ALL-CONTRIBUTORS-LIST:END -->
+
+This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!
+
 ## Credits
 
 This repository is a fork of [github/awesome-copilot](https://github.com/github/awesome-copilot), the community library for GitHub Copilot by GitHub and its many contributors. Its structure, catalogue scripts and website are theirs, used under the MIT licence; the original content is preserved unchanged in [`archive/`](archive/). Thank you to the awesome-copilot maintainers and contributors for building such a good home for agent customisations.
